@@ -16,11 +16,11 @@ export function PlanVsReality({ state, onLog }: { state: State; onLog: () => voi
     <Card className="p-5 sm:p-6">
       <CardHead title="Plan vs Reality" icon={<GitFork size={16} />} sub="Deliberate vs emergent strategy" right={<Tag theory={THEORIES.mintzberg} />} />
       {p.total === 0 ? (
-        <EmptyState icon={<GitFork size={18} />} title="No hours yet" text="Log build work and link it to an action to see where your time really goes." action={<button type="button" onClick={onLog} className="min-h-11 text-[14px] font-medium text-accent-ink">Log build work</button>} />
+        <EmptyState icon={<GitFork size={18} />} title="No hours yet" text="Log build work and link it to an action to see where your time really goes." action={<button type="button" onClick={onLog} className="min-h-11 text-[14px] font-medium text-ink">Log build work</button>} />
       ) : (
         <>
-          <p className="mt-4 text-[20px] font-[600] leading-7 tracking-[-0.025em] sm:text-[22px]">
-            <span className="num" style={{ color: p.emergentShare >= 50 ? '#F59E0B' : '#F4F4F5' }}>{p.emergentShare} percent</span>
+          <p className="mt-4 text-[20px] font-semibold leading-7 tracking-[-0.025em] sm:text-[22px]">
+            <span className="num" style={{ color: p.emergentShare >= 50 ? '#D97706' : '#171717' }}>{p.emergentShare} percent</span>
             <span className="text-mute"> of your hours went to work you never planned.</span>
           </p>
           <div className="mt-5 grid gap-5 md:grid-cols-2">
@@ -36,7 +36,7 @@ export function PlanVsReality({ state, onLog }: { state: State; onLog: () => voi
                     {a.hours === 0 ? (
                       <p className="mt-1.5 text-[12px] font-medium text-pivot">Planned but never done</p>
                     ) : (
-                      <BarLine pct={a.hours / max} color="#F4F4F5" />
+                      <BarLine pct={a.hours / max} color="#171717" />
                     )}
                   </li>
                 ))}
@@ -54,7 +54,7 @@ export function PlanVsReality({ state, onLog }: { state: State; onLog: () => voi
                         <p className="text-[14px] leading-5">{l.what}</p>
                         <span className="num shrink-0 text-[14px] font-semibold">{l.hours}h</span>
                       </div>
-                      <BarLine pct={l.hours / max} color="#B8A6FF" />
+                      <BarLine pct={l.hours / max} color="#D4663F" />
                     </li>
                   ))}
                 </ul>

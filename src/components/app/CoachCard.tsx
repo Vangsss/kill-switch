@@ -62,7 +62,7 @@ export function CoachCard({ api, result, onClose }: { api: AppApi; result: Verdi
           icon={<MessageSquareQuote size={16} />}
           sub="A blunt but fair investor reads your logs"
           right={
-            <button type="button" onClick={onClose} aria-label="Close coach" className="-mt-2 -mr-2 grid size-11 place-items-center rounded-xl text-faint hover:bg-white/5 hover:text-ink">
+            <button type="button" onClick={onClose} aria-label="Close coach" className="-mt-2 -mr-2 grid size-11 place-items-center rounded-xl text-faint hover:bg-black/[0.04] hover:text-ink">
               <X size={18} />
             </button>
           }
@@ -70,7 +70,7 @@ export function CoachCard({ api, result, onClose }: { api: AppApi; result: Verdi
         <div className="mt-4 min-h-[96px]" aria-live="polite">
           {loading && (
             <div className="flex items-center gap-2.5 text-[15px] text-mute">
-              <Loader2 size={16} className="animate-spin text-accent-ink" /> Reading your {api.state.buildLogs.length} build logs and {api.state.signals.length} signals…
+              <Loader2 size={16} className="animate-spin text-ink" /> Reading your {api.state.buildLogs.length} build logs and {api.state.signals.length} signals…
             </div>
           )}
           <AnimatePresence>
@@ -79,7 +79,7 @@ export function CoachCard({ api, result, onClose }: { api: AppApi; result: Verdi
                 <div className="flex flex-wrap items-center gap-2">
                   <Tag theory={theoryForModelTag(answer.model_tag)} />
                   <Pill>{SOURCE_LABEL[answer.source]}</Pill>
-                  <Pill color={answer.verdict_agrees ? '#A1A1AA' : '#F59E0B'} soft={answer.verdict_agrees ? undefined : 'rgb(245 158 11 / 0.12)'}>
+                  <Pill color={answer.verdict_agrees ? '#8F8F8F' : '#D97706'} soft={answer.verdict_agrees ? undefined : 'rgb(217 119 6 / 0.12)'}>
                     {answer.verdict_agrees ? 'Agrees with the verdict' : 'Disagrees with the verdict'}
                   </Pill>
                 </div>

@@ -1,11 +1,31 @@
-/** Kill Switch mark: a guarded toggle seen from above, the lever thrown down. */
-export function Logo({ size = 24 }: { size?: number }) {
+import { motion } from 'motion/react';
+import { MARK_PATH, MARK_VIEWBOX } from './mark-path';
+
+export const CLAY = '#D4663F';
+
+/** Kill Switch mark: a traced radial spark in warm clay. `spin` turns it once on hover. */
+export function Mark({ size = 22, color = CLAY, spin = false, className = '' }: { size?: number; color?: string; spin?: boolean; className?: string }) {
   return (
-    <svg width={size} height={size} viewBox="0 0 32 32" fill="none" aria-hidden="true">
-      <rect x="1" y="1" width="30" height="30" rx="9" fill="#141416" stroke="#313137" />
-      <rect x="9" y="6" width="14" height="20" rx="7" fill="#0A0A0B" stroke="#3A3A42" />
-      <path d="M16 10v7" stroke="#F4F4F5" strokeWidth="2.6" strokeLinecap="round" />
-      <circle cx="16" cy="21" r="3.2" fill="#EF4444" />
-    </svg>
+    <motion.svg
+      width={size}
+      height={size}
+      viewBox={MARK_VIEWBOX}
+      aria-hidden="true"
+      className={className}
+      whileHover={spin ? { rotate: 90 } : undefined}
+      transition={{ type: 'spring', stiffness: 180, damping: 16 }}
+    >
+      <path fill={color} fillRule="evenodd" d={MARK_PATH} />
+    </motion.svg>
+  );
+}
+
+/** Mark + wordmark. */
+export function Logo({ size = 22, wordmark = true }: { size?: number; wordmark?: boolean }) {
+  return (
+    <span className="inline-flex items-center gap-2">
+      <Mark size={size} spin />
+      {wordmark && <span className="text-[17px] font-semibold tracking-[-0.04em] text-ink">Kill Switch</span>}
+    </span>
   );
 }

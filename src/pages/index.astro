@@ -3,10 +3,9 @@ import Base from '../layouts/Base.astro';
 import Hero from '../components/landing/Hero';
 import Problem from '../components/landing/Problem';
 import HowItWorks from '../components/landing/HowItWorks';
-import Theories from '../components/landing/Theories';
-import VerdictPreview from '../components/landing/VerdictPreview';
-import CoachSection from '../components/landing/CoachSection';
 import ClaudeSection from '../components/landing/ClaudeSection';
+import CoachSection from '../components/landing/CoachSection';
+import Theories from '../components/landing/Theories';
 import Footer from '../components/landing/Footer';
 ---
 <Base title="Kill Switch · Know when to kill your idea">
@@ -14,10 +13,9 @@ import Footer from '../components/landing/Footer';
   <main>
     <Problem client:visible />
     <HowItWorks client:visible />
-    <Theories client:visible />
-    <VerdictPreview client:visible />
-    <CoachSection client:visible />
     <ClaudeSection client:visible />
+    <CoachSection client:visible />
+    <Theories client:visible />
   </main>
   <Footer client:visible />
 </Base>

@@ -66,7 +66,7 @@ export function Setup({ onDone, onLoadExample }: { onDone: (s: State) => void; o
         <header className="flex items-center justify-between gap-3">
           <a href="/" className="flex min-h-11 items-center gap-2.5" aria-label="Kill Switch home">
             <Logo size={28} />
-            <span className="text-[16px] font-[620] tracking-[-0.03em]">Kill Switch</span>
+            <span className="text-[16px] font-semibold tracking-[-0.03em]">Kill Switch</span>
           </a>
           <span className="num text-[13px] text-faint">Step {step + 1} of 4</span>
         </header>
@@ -184,7 +184,7 @@ export function Setup({ onDone, onLoadExample }: { onDone: (s: State) => void; o
           </AnimatePresence>
         </div>
 
-        <div className="sticky bottom-0 mt-8 flex gap-2 bg-[linear-gradient(transparent,#0A0A0B_30%)] pt-4 pb-2">
+        <div className="sticky bottom-0 mt-8 flex gap-2 bg-[linear-gradient(transparent,#F7F7F7_30%)] pt-4 pb-2">
           {step > 0 ? <Button variant="secondary" onClick={back} icon={<ArrowLeft size={16} />}>Back</Button> : <Button variant="ghost" onClick={() => (location.href = '/')}>Cancel</Button>}
           <Button variant="primary" className="flex-1" onClick={next} aria-disabled={!canNext}>
             {step === 3 ? 'Set my kill switch' : 'Next'} {step === 3 ? <Check size={16} /> : <ArrowRight size={16} />}
@@ -232,7 +232,7 @@ function CriteriaStep({ criteria, setCriteria, tried }: { criteria: KillCriterio
             <motion.li key={c.id} layout initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, x: -10 }} className="card flex items-center gap-3 py-2 pr-2 pl-4">
               <Power size={16} className="shrink-0 text-kill" />
               <p className="flex-1 text-[14px] leading-5">{c.comparison === 'at least' ? 'At least' : 'At most'} <b className="num">{c.target}</b> {c.unit} {c.metric}, by week <b className="num">{c.deadlineWeek}</b></p>
-              <button type="button" aria-label="Remove criterion" onClick={() => setCriteria(criteria.filter((x) => x.id !== c.id))} className="grid size-11 place-items-center rounded-lg text-faint hover:bg-white/5 hover:text-kill"><Trash2 size={16} /></button>
+              <button type="button" aria-label="Remove criterion" onClick={() => setCriteria(criteria.filter((x) => x.id !== c.id))} className="grid size-11 place-items-center rounded-lg text-faint hover:bg-black/[0.04] hover:text-kill"><Trash2 size={16} /></button>
             </motion.li>
           ))}
         </AnimatePresence>

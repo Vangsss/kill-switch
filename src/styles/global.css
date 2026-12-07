@@ -1,22 +1,30 @@
 @import "tailwindcss";
 
 @theme {
-  --font-sans: "Inter Variable", "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
-  --color-bg: #0a0a0b;
-  --color-card: #141416;
-  --color-well: #1b1b1f;
-  --color-raise: #222227;
-  --color-line: #26262b;
-  --color-line-2: #313137;
-  --color-ink: #f4f4f5;
-  --color-mute: #a1a1aa;
-  --color-faint: #8a8a93;
-  --color-keep: #22c55e;
-  --color-pivot: #f59e0b;
-  --color-kill: #ef4444;
-  --color-accent: #7c5cff;
-  --color-accent-ink: #b8a6ff;
+  --font-sans: "Geist Variable", "Geist", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: "Geist Mono Variable", "Geist Mono", ui-monospace, monospace;
+  /* Kaching surfaces: grey page, white sections, 1px #e3e3e3 rules. */
+  --color-bg: #f7f7f7;
+  --color-card: #ffffff;
+  --color-well: #f7f7f7;
+  --color-raise: #f2f2f2;
+  --color-line: #e3e3e3;
+  --color-line-2: #d6d6d6;
+  --color-ink: #171717;
+  --color-ink-2: #08090c;
+  --color-mute: #666666;
+  --color-faint: #8f8f8f;
+  /* Status colours, darkened a step so they read on white. */
+  --color-keep: #16a34a;
+  --color-pivot: #d97706;
+  --color-kill: #dc2626;
+  /* Accent is ink. Clay is the brand spark, used sparingly. */
+  --color-accent: #171717;
+  --color-accent-ink: #171717;
+  --color-clay: #d4663f;
+  --color-clay-soft: #fbf1ec;
   --ease-settle: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-link: cubic-bezier(0.33, 1, 0.68, 1);
 }
 
 @layer base {
@@ -24,94 +32,107 @@
     background: var(--color-bg);
     color: var(--color-ink);
     font-family: var(--font-sans);
-    font-feature-settings: "cv11", "ss01", "ss03";
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
     -webkit-tap-highlight-color: transparent;
-    color-scheme: dark;
+    color-scheme: light;
   }
   body {
     min-height: 100dvh;
     overflow-wrap: break-word;
     overflow-x: hidden;
+    font-weight: 450;
+    letter-spacing: -0.015em;
   }
   ::selection {
-    background: rgb(124 92 255 / 0.35);
+    background: rgb(212 102 63 / 0.22);
   }
   :focus-visible {
-    outline: 2px solid var(--color-accent);
+    outline: 2px solid var(--color-ink);
     outline-offset: 2px;
     border-radius: 10px;
   }
   input, textarea, select, button {
     font: inherit;
+    letter-spacing: inherit;
   }
   h1, h2, h3 {
     text-wrap: balance;
   }
-  p {
-    text-wrap: pretty;
-  }
 }
 
 @layer components {
-  /* Tactile dark card: 1px ring, a faint top light, a deep soft drop (Kite material). */
+  /* White card on the grey page: one 1px ring and a whisper of drop. */
   .card {
     background: var(--color-card);
     border: 1px solid var(--color-line);
-    border-radius: 1rem;
-    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.035), 0 1px 2px rgb(0 0 0 / 0.4), 0 12px 32px -16px rgb(0 0 0 / 0.6);
+    border-radius: 20px;
+    box-shadow: 0 1px 2px rgb(0 0 0 / 0.03), 0 8px 24px -18px rgb(0 0 0 / 0.12);
   }
   .well {
     background: var(--color-well);
     border: 1px solid var(--color-line);
-    border-radius: 0.75rem;
+    border-radius: 14px;
   }
   .num {
     font-variant-numeric: tabular-nums;
-    font-feature-settings: "tnum", "cv11", "ss01";
   }
   .display {
-    font-weight: 620;
-    letter-spacing: -0.045em;
-    line-height: 0.98;
+    font-weight: 600;
+    letter-spacing: -0.06em;
+    line-height: 0.95;
+  }
+  .h-section {
+    font-size: 36px;
+    line-height: 1.15;
+    font-weight: 600;
+    letter-spacing: -0.06em;
+  }
+  .lead {
+    font-size: 18px;
+    line-height: 1.45;
+    font-weight: 500;
+    letter-spacing: -0.03em;
+    color: var(--color-mute);
   }
   .eyebrow {
-    font-size: 12px;
-    line-height: 16px;
+    font-size: 13px;
+    line-height: 18px;
     font-weight: 500;
+    letter-spacing: -0.01em;
     color: var(--color-faint);
   }
   .field {
     width: 100%;
     min-width: 0;
     min-height: 44px;
-    background: var(--color-well);
+    background: #fff;
     border: 1px solid var(--color-line);
-    border-radius: 0.75rem;
+    border-radius: 12px;
     padding: 10px 14px;
     color: var(--color-ink);
-    font-size: 15px;
+    font-size: 16px;
     line-height: 22px;
-    transition: border-color 160ms, background 160ms;
+    font-weight: 450;
+    transition: border-color 160ms, box-shadow 160ms;
   }
   .field::placeholder {
-    color: #6b6b74;
+    color: #a3a3a3;
   }
   .field:hover {
     border-color: var(--color-line-2);
   }
   .field:focus {
     outline: none;
-    border-color: rgb(124 92 255 / 0.7);
-    background: #1d1b24;
+    border-color: #171717;
+    box-shadow: 0 0 0 3px rgb(23 23 23 / 0.08);
   }
   .label {
     display: block;
     font-size: 14px;
     line-height: 20px;
-    font-weight: 500;
+    font-weight: 550;
     color: var(--color-ink);
     margin-bottom: 8px;
   }
@@ -120,13 +141,33 @@
     line-height: 18px;
     color: var(--color-faint);
   }
-  /* Ordered-dither mask used on the gap wedge and the hero field. */
-  .grain {
-    background-image: radial-gradient(rgb(255 255 255 / 0.05) 1px, transparent 1px);
-    background-size: 4px 4px;
-  }
   .safe-bottom {
     padding-bottom: env(safe-area-inset-bottom);
+  }
+  /* Kaching rail: centred column with 1px side rules on desktop. */
+  .rail {
+    width: min(1200px, 100% - 48px);
+    margin-inline: auto;
+    border-inline: 1px solid var(--color-line);
+  }
+  @media (max-width: 767px) {
+    .rail {
+      width: 100%;
+      border-inline: 0;
+    }
+  }
+  /* Underline that slides in from the left and out to the right. */
+  .link-line {
+    background: linear-gradient(currentColor, currentColor) no-repeat right bottom / 0 1px;
+    transition: background-size 300ms var(--ease-link);
+  }
+  .link-line:hover {
+    background-position: left bottom;
+    background-size: 100% 1px;
+  }
+  .dot-grid {
+    background-image: radial-gradient(rgb(0 0 0 / 0.07) 1px, transparent 1px);
+    background-size: 16px 16px;
   }
 }
 
@@ -141,17 +182,17 @@ input[type="range"].slider {
 input[type="range"].slider::-webkit-slider-runnable-track {
   height: 6px;
   border-radius: 99px;
-  background: linear-gradient(to right, var(--color-accent) 0%, var(--color-accent) var(--fill, 50%), var(--color-raise) var(--fill, 50%));
+  background: linear-gradient(to right, var(--color-clay) 0%, var(--color-clay) var(--fill, 50%), #e8e8e8 var(--fill, 50%));
 }
 input[type="range"].slider::-moz-range-track {
   height: 6px;
   border-radius: 99px;
-  background: var(--color-raise);
+  background: #e8e8e8;
 }
 input[type="range"].slider::-moz-range-progress {
   height: 6px;
   border-radius: 99px;
-  background: var(--color-accent);
+  background: var(--color-clay);
 }
 input[type="range"].slider::-webkit-slider-thumb {
   -webkit-appearance: none;
@@ -160,7 +201,7 @@ input[type="range"].slider::-webkit-slider-thumb {
   margin-top: -10px;
   border-radius: 99px;
   background: #fff;
-  box-shadow: 0 0 0 4px rgb(124 92 255 / 0.35), 0 2px 6px rgb(0 0 0 / 0.5);
+  box-shadow: 0 0 0 1px rgb(0 0 0 / 0.1), 0 2px 8px rgb(0 0 0 / 0.18);
 }
 input[type="range"].slider::-moz-range-thumb {
   width: 26px;
@@ -168,7 +209,7 @@ input[type="range"].slider::-moz-range-thumb {
   border: none;
   border-radius: 99px;
   background: #fff;
-  box-shadow: 0 0 0 4px rgb(124 92 255 / 0.35), 0 2px 6px rgb(0 0 0 / 0.5);
+  box-shadow: 0 0 0 1px rgb(0 0 0 / 0.1), 0 2px 8px rgb(0 0 0 / 0.18);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -179,3 +220,9 @@ input[type="range"].slider::-moz-range-thumb {
     scroll-behavior: auto !important;
   }
 }
+
+/* light field drift: transform only, very slow */
+@keyframes field-drift { 0%,100% { transform: translate3d(0,0,0) rotate(0deg); } 50% { transform: translate3d(3%,-2%,0) rotate(6deg); } }
+@keyframes field-drift-b { 0%,100% { transform: translate3d(0,0,0) scale(1); } 50% { transform: translate3d(-6%,8%,0) scale(1.12); } }
+.field-drift { animation: field-drift 22s ease-in-out infinite; will-change: transform; }
+.field-drift-b { animation: field-drift-b 17s ease-in-out infinite; }

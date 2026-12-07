@@ -76,7 +76,7 @@ export function Checkin({ api }: { api: AppApi }) {
     <div className="flex flex-col gap-4 lg:gap-5">
       <div>
         <p className="eyebrow">Check-in · week {week}</p>
-        <h1 className="mt-1 text-[26px] font-[620] leading-8 tracking-[-0.035em] sm:text-[32px] sm:leading-10">Four honest questions</h1>
+        <h1 className="mt-1 text-[26px] font-semibold leading-8 tracking-[-0.035em] sm:text-[32px] sm:leading-10">Four honest questions</h1>
         <p className="mt-1 text-[15px] leading-[22px] text-mute">Five minutes, once a week. Then the coach asks one more.</p>
       </div>
       <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-4 lg:grid-cols-[1.2fr_1fr] lg:gap-5">
@@ -101,7 +101,7 @@ export function Checkin({ api }: { api: AppApi }) {
               <motion.div key="coach" initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.3, ease: SETTLE }}>
                 <CardHead title="The coach follows up" icon={<MessageSquareQuote size={16} />} sub="One sharp question about your answers" />
                 <div className="mt-4 min-h-[80px]" aria-live="polite">
-                  {loading && <p className="flex items-center gap-2.5 text-[15px] text-mute"><Loader2 size={16} className="animate-spin text-accent-ink" /> Reading your answers…</p>}
+                  {loading && <p className="flex items-center gap-2.5 text-[15px] text-mute"><Loader2 size={16} className="animate-spin text-ink" /> Reading your answers…</p>}
                   {coach && <CoachQuestion coach={coach} />}
                 </div>
                 {coach && !replied && (
@@ -182,7 +182,7 @@ function Row({ k, v, warn, accent }: { k: string; v: string; warn?: boolean; acc
   return (
     <div>
       <dt className="text-faint">{k}</dt>
-      <dd className={warn ? 'text-kill' : accent ? 'text-accent-ink' : 'text-mute'}>{v}</dd>
+      <dd className={warn ? 'text-kill' : accent ? 'text-ink' : 'text-mute'}>{v}</dd>
     </div>
   );
 }

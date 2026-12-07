@@ -24,7 +24,7 @@ export function Settings({ api }: { api: AppApi }) {
     <div className="flex flex-col gap-4 lg:gap-5">
       <div>
         <p className="eyebrow">Settings</p>
-        <h1 className="mt-1 text-[26px] font-[620] leading-8 tracking-[-0.035em] sm:text-[32px] sm:leading-10">Your data</h1>
+        <h1 className="mt-1 text-[26px] font-semibold leading-8 tracking-[-0.035em] sm:text-[32px] sm:leading-10">Your data</h1>
         <p className="mt-1 text-[15px] leading-[22px] text-mute">Everything is stored in this browser only. No account, no server database.</p>
       </div>
       <Card className="p-5 sm:p-6">

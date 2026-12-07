@@ -7,7 +7,7 @@ export function Slider({ label, value, min = 1, max = 10, onChange, hint }: { la
     <div>
       <div className="flex items-baseline justify-between">
         <label htmlFor={id} className="label">{label}</label>
-        <span className="num text-[28px] font-[620] tracking-[-0.04em]">{value}<span className="text-[15px] font-medium text-faint">/{max}</span></span>
+        <span className="num text-[28px] font-semibold tracking-[-0.05em]">{value}<span className="text-[15px] font-medium text-faint">/{max}</span></span>
       </div>
       <input
         id={id}

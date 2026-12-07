@@ -14,7 +14,7 @@ export function EffortProofBars({ state, result, week }: { state: State; result:
   const m = VERDICT_META[result.verdict];
   const effortPct = Math.min(1, result.effort / 40);
   const proofPct = Math.min(1, Math.abs(result.proof) / 12);
-  const proofColor = result.proof > 0 ? '#22C55E' : result.proof < 0 ? '#EF4444' : '#71717A';
+  const proofColor = result.proof > 0 ? '#16A34A' : result.proof < 0 ? '#DC2626' : '#A3A3A3';
 
   return (
     <Card className="p-5 sm:p-6">
@@ -29,7 +29,7 @@ export function EffortProofBars({ state, result, week }: { state: State; result:
           <p className="max-w-[110px] text-[12px] leading-4 text-faint">How much you love it. The market does not see this.</p>
         </div>
 
-        <Bar label="Effort" value={`${effort}h`} sub="hours built" pct={effortPct} color="#F4F4F5" />
+        <Bar label="Effort" value={`${effort}h`} sub="hours built" pct={effortPct} color="#171717" />
         <Bar
           label="Proof"
           value={`${result.proof > 0 ? '+' : ''}${proof}`}
@@ -117,7 +117,7 @@ function GapChart({ state, week, color }: { state: State; week: number; color: s
           {!empty && (
             <>
               <motion.path d={wedge} fill="url(#dither)" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.35, delay: 0.25 }} />
-              <motion.path d={eLine} fill="none" stroke="#F4F4F5" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" vectorEffect="non-scaling-stroke" initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: 0.38, ease: SETTLE }} />
+              <motion.path d={eLine} fill="none" stroke="#171717" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" vectorEffect="non-scaling-stroke" initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: 0.38, ease: SETTLE }} />
               <motion.path d={pLine} fill="none" stroke={color} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" vectorEffect="non-scaling-stroke" initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: 0.38, ease: SETTLE, delay: 0.06 }} />
             </>
           )}

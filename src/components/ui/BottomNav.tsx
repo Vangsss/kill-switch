@@ -1,37 +1,54 @@
 import { motion } from 'motion/react';
-import { LayoutDashboard, PenLine, CalendarCheck, Radar, Bot, Settings as SettingsIcon } from 'lucide-react';
+import { LayoutGrid, Plus, CalendarCheck, ChartNoAxesColumn, Sparkle, Settings as SettingsIcon } from 'lucide-react';
 import type { Screen } from '../app/App';
 import { Logo } from './Logo';
 
-export const NAV: { id: Screen; label: string; icon: typeof LayoutDashboard }[] = [
-  { id: 'dashboard', label: 'Dashboard', icon: LayoutDashboard },
-  { id: 'log', label: 'Log', icon: PenLine },
+export const NAV: { id: Screen; label: string; icon: typeof LayoutGrid }[] = [
+  { id: 'dashboard', label: 'Dashboard', icon: LayoutGrid },
+  { id: 'log', label: 'Log', icon: Plus },
   { id: 'checkin', label: 'Check-in', icon: CalendarCheck },
-  { id: 'insights', label: 'Insights', icon: Radar },
-  { id: 'claude', label: 'Claude', icon: Bot },
+  { id: 'insights', label: 'Insights', icon: ChartNoAxesColumn },
+  { id: 'claude', label: 'Claude', icon: Sparkle },
 ];
 
-/** Fixed bottom navigation on phones. */
+/** Fixed bottom navigation on phones. Log is the raised centre action. */
 export function BottomNav({ screen, go }: { screen: Screen; go: (s: Screen) => void }) {
   return (
-    <nav aria-label="App" className="safe-bottom fixed inset-x-0 bottom-0 z-50 border-t border-line bg-[#0c0c0e]/92 backdrop-blur-xl lg:hidden">
+    <nav aria-label="App" className="safe-bottom fixed inset-x-0 bottom-0 z-50 border-t border-line bg-white/88 backdrop-blur-xl backdrop-saturate-150 lg:hidden">
       <ul className="mx-auto grid max-w-[560px] grid-cols-5">
         {NAV.map((n) => {
           const active = screen === n.id;
           const Icon = n.icon;
+          if (n.id === 'log') {
+            return (
+              <li key={n.id} className="grid place-items-center">
+                <motion.button
+                  type="button"
+                  onClick={() => go(n.id)}
+                  aria-current={active ? 'page' : undefined}
+                  aria-label="Log"
+                  whileTap={{ scale: 0.92 }}
+                  className="flex h-[64px] w-full flex-col items-center justify-center gap-1 text-[11px] font-medium text-ink"
+                >
+                  <span className={`grid size-9 place-items-center rounded-full transition-colors ${active ? 'bg-clay text-white' : 'bg-[#171717] text-white'}`}>
+                    <Plus size={20} strokeWidth={2.4} />
+                  </span>
+                  <span className="sr-only">Log</span>
+                </motion.button>
+              </li>
+            );
+          }
           return (
             <li key={n.id}>
               <button
                 type="button"
                 onClick={() => go(n.id)}
                 aria-current={active ? 'page' : undefined}
-                className={`relative flex h-[64px] w-full flex-col items-center justify-center gap-1 text-[11px] font-medium transition-colors ${active ? 'text-ink' : 'text-faint hover:text-mute'}`}
+                className={`relative flex h-[64px] w-full flex-col items-center justify-center gap-1 text-[11px] font-medium tracking-[-0.01em] transition-colors ${active ? 'text-ink' : 'text-faint hover:text-mute'}`}
               >
-                {active && (
-                  <motion.span layoutId="nav-pill" className="absolute top-1.5 h-[30px] w-[52px] rounded-full bg-white/[0.07]" transition={{ type: 'spring', stiffness: 500, damping: 38 }} />
-                )}
                 <Icon size={20} strokeWidth={active ? 2.2 : 1.8} className="relative" />
                 <span className="relative">{n.label}</span>
+                {active && <motion.span layoutId="nav-dot" className="absolute bottom-1.5 size-1 rounded-full bg-ink" transition={{ type: 'spring', stiffness: 500, damping: 38 }} />}
               </button>
             </li>
           );
@@ -45,15 +62,14 @@ export function BottomNav({ screen, go }: { screen: Screen; go: (s: Screen) => v
 export function SideNav({ screen, go, ideaName, isExample }: { screen: Screen; go: (s: Screen) => void; ideaName: string; isExample: boolean }) {
   const items = [...NAV, { id: 'settings' as Screen, label: 'Settings', icon: SettingsIcon }];
   return (
-    <aside className="sticky top-0 hidden h-dvh w-[232px] shrink-0 flex-col border-r border-line px-3 py-5 lg:flex">
-      <a href="/" className="mb-4 flex min-h-11 items-center gap-2.5 px-2.5" aria-label="Kill Switch home">
-        <Logo size={26} />
-        <span className="text-[16px] font-[620] tracking-[-0.03em]">Kill Switch</span>
+    <aside className="sticky top-0 hidden h-dvh w-[236px] shrink-0 flex-col border-r border-line bg-white px-3 py-5 lg:flex">
+      <a href="/" className="mb-5 flex min-h-11 items-center px-2.5" aria-label="Kill Switch home">
+        <Logo size={22} />
       </a>
-      <div className="well mb-4 px-3 py-2.5">
-        <p className="eyebrow">Idea</p>
-        <p className="truncate text-[14px] font-medium">{ideaName}</p>
-        {isExample && <p className="mt-0.5 text-[12px] text-pivot">Example data</p>}
+      <div className="mb-4 rounded-[14px] border border-line bg-well px-3 py-2.5">
+        <p className="eyebrow">Your idea</p>
+        <p className="truncate text-[15px] font-semibold tracking-[-0.03em]">{ideaName}</p>
+        {isExample && <p className="mt-0.5 text-[12px] font-medium text-clay">Example data</p>}
       </div>
       <ul className="flex flex-col gap-0.5">
         {items.map((n) => {
@@ -65,17 +81,20 @@ export function SideNav({ screen, go, ideaName, isExample }: { screen: Screen; g
                 type="button"
                 onClick={() => go(n.id)}
                 aria-current={active ? 'page' : undefined}
-                className={`relative flex h-11 w-full items-center gap-3 rounded-xl px-3 text-[14px] font-medium transition-colors ${active ? 'text-ink' : 'text-faint hover:bg-white/[0.03] hover:text-mute'}`}
+                className={`relative flex h-11 w-full items-center gap-3 rounded-[12px] px-3 text-[15px] font-medium tracking-[-0.025em] transition-colors ${active ? 'text-ink' : 'text-mute hover:bg-black/[0.03] hover:text-ink'}`}
               >
-                {active && <motion.span layoutId="side-pill" className="absolute inset-0 rounded-xl bg-white/[0.06]" transition={{ type: 'spring', stiffness: 500, damping: 40 }} />}
-                <Icon size={18} strokeWidth={active ? 2.1 : 1.8} className="relative" />
-                <span className="relative">{n.label}</span>
+                {active && <motion.span layoutId="side-pill" className="absolute inset-0 rounded-[12px] bg-[#f2f2f2]" transition={{ type: 'spring', stiffness: 500, damping: 40 }} />}
+                <Icon size={18} strokeWidth={active ? 2.2 : 1.8} className="relative" />
+                <span className="relative">{n.id === 'log' ? 'Log work or signal' : n.label}</span>
               </button>
             </li>
           );
         })}
       </ul>
-      <p className="mt-auto px-2.5 text-[12px] leading-4 text-faint">Data stays in this browser.</p>
+      <div className="mt-auto rounded-[14px] border border-line p-3">
+        <p className="text-[13px] font-semibold tracking-[-0.02em]">Private by default</p>
+        <p className="mt-0.5 text-[12px] leading-4 text-faint">No account. Your data stays in this browser.</p>
+      </div>
     </aside>
   );
 }

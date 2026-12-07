@@ -205,3 +205,29 @@ function round1(n: number) {
 function fmt(n: number) {
   return Number.isInteger(n) ? String(n) : n.toFixed(1);
 }
+
+/** Every verdict rule with whether it fires right now, for the "Why this verdict?" explainer. */
+export interface RuleCheck {
+  kind: 'KILL' | 'PIVOT';
+  rule: string;
+  active: boolean;
+  now: string;
+}
+
+export function getRuleChecks(state: State, today: Date | string = new Date()): RuleCheck[] {
+  const week = currentWeek(state, today);
+  const effort = getEffort(state);
+  const proof = getProof(state);
+  const failed = state.criteria.filter((c) => criterionStatus(c, week) === 'failed').length;
+  const atRisk = state.criteria.filter((c) => criterionStatus(c, week) === 'at_risk').length;
+  const streak = silentBuildStreak(state, week);
+  const earlyYes = state.signals.some((s) => s.sentiment === 'positive' && (s.adopter === 'innovator' || s.adopter === 'early_adopter'));
+  return [
+    { kind: 'KILL', rule: 'A kill criterion missed its deadline', active: failed > 0, now: `${failed} of ${state.criteria.length} failed` },
+    { kind: 'KILL', rule: '3 or more weeks of building with no positive signal', active: streak.length >= 3, now: `${streak.length} week${streak.length === 1 ? '' : 's'} in a row` },
+    { kind: 'KILL', rule: 'Proof score at -6 or lower', active: proof <= -6, now: `Proof is ${proof}` },
+    { kind: 'PIVOT', rule: 'A kill criterion is close to its deadline and behind', active: atRisk > 0, now: `${atRisk} at risk` },
+    { kind: 'PIVOT', rule: '20+ hours built while proof is 0 or below', active: effort >= 20 && proof <= 0, now: `${fmt(effort)}h built, proof ${proof}` },
+    { kind: 'PIVOT', rule: 'Week 3 or later and no early adopter said yes (Rogers)', active: week >= 3 && !earlyYes, now: earlyYes ? 'An early adopter said yes' : `Week ${week}, no early yes` },
+  ];
+}

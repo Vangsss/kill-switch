@@ -14,7 +14,7 @@ export function LogScreen({ api, tab, setTab }: { api: AppApi; tab: LogTab; setT
     <div className="flex flex-col gap-4 lg:gap-5">
       <div>
         <p className="eyebrow">Log</p>
-        <h1 className="mt-1 text-[26px] font-[620] leading-8 tracking-[-0.035em] sm:text-[32px] sm:leading-10">Effort and proof</h1>
+        <h1 className="mt-1 text-[26px] font-semibold leading-8 tracking-[-0.035em] sm:text-[32px] sm:leading-10">Effort and proof</h1>
         <p className="mt-1 text-[15px] leading-[22px] text-mute">Log what you build, and what the market tells you. Both, every week.</p>
       </div>
       <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-4 lg:grid-cols-[1.1fr_1fr] lg:gap-5">

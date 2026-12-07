@@ -24,7 +24,7 @@ export function Dashboard({ api, coachOpen, setCoachOpen }: { api: AppApi; coach
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
           <p className="eyebrow">Dashboard</p>
-          <h1 className="mt-1 text-[26px] font-[620] leading-8 tracking-[-0.035em] sm:text-[32px] sm:leading-10">{state.idea.name}</h1>
+          <h1 className="mt-1 text-[26px] font-semibold leading-8 tracking-[-0.035em] sm:text-[32px] sm:leading-10">{state.idea.name}</h1>
           <p className="mt-1 max-w-[560px] text-[15px] leading-[22px] text-mute">{state.idea.description}</p>
         </div>
       </div>
@@ -88,7 +88,7 @@ function Timeline({ api }: { api: AppApi }) {
   const items = timelineItems(api).slice(0, 6);
   return (
     <Card className="p-5 sm:p-6">
-      <CardHead title="Latest logs" icon={<History size={16} />} sub="What you built and what you heard" right={items.length ? <button type="button" onClick={() => api.go('log')} className="-mt-1 min-h-11 shrink-0 px-1 text-[13px] font-medium text-accent-ink hover:text-white">See all</button> : undefined} />
+      <CardHead title="Latest logs" icon={<History size={16} />} sub="What you built and what you heard" right={items.length ? <button type="button" onClick={() => api.go('log')} className="-mt-1 min-h-11 shrink-0 px-1 text-[13px] font-medium text-ink hover:text-white">See all</button> : undefined} />
       {items.length === 0 ? (
         <EmptyState icon={<Hammer size={18} />} title="Nothing logged yet" text="Log your first hour of build work. The verdict needs data." action={<Button variant="primary" onClick={() => api.go('log', { logTab: 'build' })}>Log build work</Button>} />
       ) : (
@@ -102,7 +102,7 @@ function Timeline({ api }: { api: AppApi }) {
 }
 
 export function TimelineRow({ it }: { it: Item }) {
-  const color = it.kind === 'build' ? '#F4F4F5' : it.kind === 'checkin' ? '#B8A6FF' : it.tone === 'positive' ? '#22C55E' : it.tone === 'negative' ? '#EF4444' : '#A1A1AA';
+  const color = it.kind === 'build' ? '#171717' : it.kind === 'checkin' ? '#D4663F' : it.tone === 'positive' ? '#16A34A' : it.tone === 'negative' ? '#DC2626' : '#8F8F8F';
   const Icon = it.kind === 'build' ? Hammer : it.kind === 'checkin' ? CalendarCheck : it.tone === 'positive' ? ArrowUpRight : it.tone === 'negative' ? ArrowDownRight : Minus;
   return (
     <motion.li variants={{ hidden: { opacity: 0, y: 6 }, show: { opacity: 1, y: 0, transition: { duration: 0.28, ease: SETTLE } } }} className="relative flex gap-3 py-2.5">

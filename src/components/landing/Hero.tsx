@@ -1,114 +1,230 @@
-import { useMemo } from 'react';
-import { MotionConfig, motion } from 'motion/react';
-import { ArrowRight } from 'lucide-react';
-import { makeExample } from '../../lib/example';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { AnimatePresence, MotionConfig, motion, useInView, useReducedMotion } from 'motion/react';
+import { ArrowRight, BriefcaseBusiness, GraduationCap, Sparkle, Sprout } from 'lucide-react';
+import { SAMPLES } from '../../lib/samples';
 import { getVerdict, currentWeek } from '../../lib/verdict';
-import { VerdictCard, DitherField } from '../app/VerdictCard';
+import { VerdictCard } from '../app/VerdictCard';
 import { EffortProofBars } from '../app/EffortProofBars';
 import { LinkButton } from '../ui/Button';
-import { Logo } from '../ui/Logo';
-import { CRITERION_META } from '../ui/status';
+import { Logo, Mark } from '../ui/Logo';
+import { CRITERION_META, VERDICT_META } from '../ui/status';
+import { Field } from '../shared/Field';
 
-const ease = [0.16, 1, 0.3, 1] as const;
+const ease = [0.26, 0.32, 0.14, 1] as const;
+const TAB_MS = 7000;
+
+export function SiteHeader() {
+  const links = [
+    { href: '#how', label: 'How it works' },
+    { href: '#claude', label: 'Claude' },
+    { href: '#course', label: 'The course' },
+  ];
+  return (
+    <header className="rail relative z-30 flex h-[76px] items-center justify-between gap-3 px-3 sm:px-4">
+      <nav className="flex h-[44px] items-center gap-1 rounded-[14px] bg-white pr-1.5 pl-3 shadow-[0_0_0_1px_rgb(8_9_12/0.04)]">
+        <a href="/" className="flex min-h-11 items-center pr-3" aria-label="Kill Switch home">
+          <Logo size={20} />
+        </a>
+        {links.map((l) => (
+          <a key={l.href} href={l.href} className="hidden min-h-11 items-center px-3 text-[15px] font-medium tracking-[-0.03em] text-ink md:flex">
+            <span className="link-line">{l.label}</span>
+          </a>
+        ))}
+      </nav>
+      <LinkButton href="/app" variant="primary" className="!min-h-[43px] !rounded-[14px] !text-[16px]">Open app</LinkButton>
+    </header>
+  );
+}
 
 export default function Hero() {
-  const state = useMemo(() => makeExample(), []);
-  const result = useMemo(() => getVerdict(state), [state]);
-  const week = currentWeek(state);
   return (
     <MotionConfig reducedMotion="user">
-      <header className="relative z-20 mx-auto flex h-[68px] max-w-[1100px] items-center justify-between px-4 sm:px-6">
-        <a href="/" className="flex min-h-11 items-center gap-2.5" aria-label="Kill Switch home">
-          <Logo size={28} />
-          <span className="text-[16px] font-[620] tracking-[-0.03em]">Kill Switch</span>
-        </a>
-        <nav aria-label="Main" className="flex items-center gap-1">
-          <a href="#how" className="hidden min-h-11 items-center rounded-xl px-3 text-[14px] font-medium text-mute hover:text-ink md:flex">How it works</a>
-          <a href="#theory" className="hidden min-h-11 items-center rounded-xl px-3 text-[14px] font-medium text-mute hover:text-ink md:flex">Theory</a>
-          <a href="#claude" className="hidden min-h-11 items-center rounded-xl px-3 text-[14px] font-medium text-mute hover:text-ink md:flex">Claude</a>
-          <LinkButton href="/app" size="sm" variant="secondary" className="ml-2">Open app</LinkButton>
-        </nav>
-      </header>
-
-      <section className="relative overflow-hidden">
-        {/* the one light moment: a low red horizon under the product, dithered */}
-        <div aria-hidden className="pointer-events-none absolute inset-x-0 top-[38%] bottom-0">
-          <div className="absolute inset-0 bg-[radial-gradient(60%_60%_at_50%_100%,rgb(239_68_68/0.16),transparent_70%)]" />
-          <div className="absolute inset-0 opacity-50 [mask-image:radial-gradient(55%_70%_at_50%_100%,#000,transparent_75%)] [transform:scaleY(-1)]">
-            <DitherField color="#EF4444" cols={360} rows={110} natural={false} />
-          </div>
-        </div>
-
-        <div className="relative mx-auto max-w-[1100px] px-4 pt-12 text-center sm:px-6 sm:pt-20">
-          <motion.h1
-            initial={{ opacity: 0, y: 14, filter: 'blur(6px)' }}
-            animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-            transition={{ duration: 0.38, ease }}
-            className="display mx-auto max-w-[900px] text-[42px] sm:text-[64px] lg:text-[76px]"
+      <div className="relative overflow-hidden">
+        <SiteHeader />
+        <section className="rail relative px-4 pt-14 text-center sm:pt-20">
+          <motion.a
+            href="#claude"
+            initial={{ opacity: 0, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, ease }}
+            className="group mx-auto inline-flex min-h-10 items-center gap-2 rounded-full border border-line bg-white py-1 pr-3 pl-1.5 text-[14px] font-medium tracking-[-0.02em] text-ink shadow-[0_1px_2px_rgb(0_0_0/0.04)]"
           >
-            Know when to kill your idea, <span className="text-faint">before it kills your time</span>
-          </motion.h1>
+            <span className="grid size-7 place-items-center rounded-full bg-clay-soft text-clay">
+              <Sparkle size={14} strokeWidth={2.2} fill="currentColor" />
+            </span>
+            Works inside Claude
+            <ArrowRight size={14} className="text-faint transition-transform group-hover:translate-x-0.5" />
+          </motion.a>
+
+          <h1 className="mx-auto mt-6 max-w-[880px] text-[40px] leading-[1.06] font-semibold tracking-[-0.06em] text-ink sm:text-[56px] lg:text-[64px]">
+            {['Know when to', 'kill your idea,', 'before it kills your time'].map((line, i) => (
+              <motion.span
+                key={line}
+                className="inline-block"
+                initial={{ opacity: 0, y: 18, filter: 'blur(8px)' }}
+                animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+                transition={{ duration: 0.9, delay: 0.08 + i * 0.08, ease }}
+              >
+                {i === 1 ? (
+                  <>
+                    <span className="inline-flex translate-y-[0.08em] items-center pr-[0.18em] pl-[0.12em] align-baseline">
+                      <Mark size={0} className="!size-[0.82em]" />
+                    </span>
+                    <span className="bg-[linear-gradient(105deg,#d4663f_0%,#dc2626_100%)] bg-clip-text text-transparent">kill your idea,</span>
+                  </>
+                ) : (
+                  line
+                )}
+                {i < 2 && ' '}
+              </motion.span>
+            ))}
+          </h1>
           <motion.p
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.38, delay: 0.06, ease }}
-            className="mx-auto mt-6 max-w-[560px] text-[17px] leading-[26px] text-mute sm:text-[19px] sm:leading-[29px]"
+            transition={{ duration: 0.8, delay: 0.3, ease }}
+            className="lead mx-auto mt-5 max-w-[560px] text-[17px] sm:text-[19px]"
           >
             Kill Switch tests your startup idea against the market while you build, and tells you honestly when to keep going, pivot or stop.
           </motion.p>
           <motion.div
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.38, delay: 0.12, ease }}
-            className="mt-9 flex flex-col justify-center gap-2.5 sm:flex-row"
+            transition={{ duration: 0.8, delay: 0.4, ease }}
+            className="mx-auto mt-8 flex max-w-[320px] flex-col justify-center gap-2 sm:max-w-none sm:flex-row"
           >
-            <LinkButton href="/app?example=1" variant="primary" size="lg" icon={<ArrowRight size={17} />}>Try it with an example founder</LinkButton>
-            <LinkButton href="/app" variant="secondary" size="lg">Start your own idea</LinkButton>
+            <LinkButton href="/app" variant="primary" size="lg" icon={<ArrowRight size={17} />}>Start your own idea</LinkButton>
+            <LinkButton href="/app?example=1" variant="secondary" size="lg">Try it with an example founder</LinkButton>
           </motion.div>
-          <p className="mt-4 text-[13px] text-faint">Free. No account. Your data stays in your browser.</p>
-        </div>
-
-        {/* the real product, running on the example founder */}
-        <motion.div
-          initial={{ opacity: 0, y: 28 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.38, delay: 0.18, ease }}
-          className="relative mx-auto mt-14 max-w-[1100px] px-3 pb-16 sm:mt-20 sm:px-6 sm:pb-24"
-        >
-          <div className="rounded-[26px] border border-line bg-[#0e0e10]/90 p-2 shadow-[inset_0_1px_0_rgb(255_255_255/0.05),0_40px_80px_-30px_rgb(0_0_0/0.9)] backdrop-blur sm:p-3">
-            <div className="flex items-center justify-between px-3 py-2.5">
-              <div className="flex items-center gap-2">
-                <span className="size-2.5 rounded-full bg-[#2a2a30]" /><span className="size-2.5 rounded-full bg-[#2a2a30]" /><span className="size-2.5 rounded-full bg-[#2a2a30]" />
-                <span className="ml-3 text-[13px] font-medium text-mute">StudyBuddy · week {week}</span>
-              </div>
-              <span className="rounded-full border border-pivot/30 bg-pivot/10 px-2.5 py-0.5 text-[11px] font-medium text-pivot">Example data</span>
-            </div>
-            <div className="grid gap-2 text-left sm:gap-3 lg:grid-cols-[1.2fr_1fr]">
-              <div className="flex flex-col gap-2 sm:gap-3">
-                <VerdictCard result={result} week={week} />
-                <div className="card p-4 sm:p-5">
-                  <p className="text-[15px] font-[560]">Kill criteria</p>
-                  <ul className="mt-3 flex flex-col gap-2">
-                    {state.criteria.map((c) => {
-                      const st = result.criteriaStatus.find((x) => x.id === c.id)!.status;
-                      const m = CRITERION_META[st];
-                      return (
-                        <li key={c.id} className="well flex items-center gap-3 p-3">
-                          <span className="shrink-0 rounded-full px-2 py-0.5 text-[11px] font-medium" style={{ color: m.color, background: m.soft }}>{m.label}</span>
-                          <span className="min-w-0 flex-1 truncate text-[13px]">At least {c.target} {c.unit} {c.metric}</span>
-                          <span className="num text-[13px] text-mute"><span className="text-ink">{c.current}</span>/{c.target}</span>
-                        </li>
-                      );
-                    })}
-                  </ul>
-                </div>
-              </div>
-              <EffortProofBars state={state} result={result} week={week} />
-            </div>
-          </div>
-          <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-32 bg-[linear-gradient(transparent,#0A0A0B)]" />
-        </motion.div>
-      </section>
+          <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.8, delay: 0.55 }} className="mt-4 text-[14px] font-medium tracking-[-0.02em] text-faint">
+            Free · No account · Your data stays in your browser
+          </motion.p>
+        </section>
+        <ProductStage />
+      </div>
     </MotionConfig>
+  );
+}
+
+const ICONS = { kill: GraduationCap, pivot: Sprout, keep: BriefcaseBusiness } as const;
+
+/** Tabbed product stage: three fake founders, one per verdict, on the real dashboard and the real rules. One short framed panel. */
+function ProductStage() {
+  const founders = useMemo(
+    () =>
+      SAMPLES.map((s) => {
+        const state = s.make();
+        return { key: s.key as keyof typeof ICONS, state, result: getVerdict(state), week: currentWeek(state) };
+      }),
+    [],
+  );
+  const [tab, setTab] = useState(0);
+  const [cycle, setCycle] = useState(0);
+  const ref = useRef<HTMLDivElement>(null);
+  const inView = useInView(ref, { amount: 0.3 });
+  const reduce = useReducedMotion();
+  useEffect(() => {
+    if (!inView || reduce) return;
+    const t = setTimeout(() => {
+      setTab((x) => (x + 1) % founders.length);
+      setCycle((c) => c + 1);
+    }, TAB_MS);
+    return () => clearTimeout(t);
+  }, [tab, cycle, inView, reduce, founders.length]);
+  const f = founders[tab];
+
+  return (
+    <div ref={ref} className="relative mt-12 pb-10 sm:mt-16 sm:pb-16">
+      <div className="absolute inset-x-0 top-[14%] bottom-0 [mask-image:linear-gradient(180deg,transparent,#000_30%,#000_80%,transparent)]">
+        <Field />
+      </div>
+      <motion.div
+        initial={{ opacity: 0, y: 24, scale: 0.99 }}
+        animate={{ opacity: 1, y: 0, scale: 1 }}
+        transition={{ duration: 1, delay: 0.45, ease }}
+        className="relative mx-auto w-[min(1200px,100%-16px)] sm:w-[min(1200px,100%-48px)]"
+      >
+        <div className="overflow-hidden rounded-[20px] border border-line bg-white shadow-[0_1px_2px_rgb(8_9_12/0.04),0_30px_70px_-30px_rgb(120_45_15/0.35)] sm:rounded-[24px]">
+          <div role="tablist" aria-label="Example founders" className="grid grid-cols-3 border-b border-line">
+            {founders.map((x, i) => {
+              const m = VERDICT_META[x.result.verdict];
+              const Icon = ICONS[x.key];
+              const active = i === tab;
+              return (
+                <button
+                  key={x.key}
+                  role="tab"
+                  type="button"
+                  aria-selected={active}
+                  onClick={() => {
+                    setTab(i);
+                    setCycle((c) => c + 1);
+                  }}
+                  className={`relative flex min-h-12 items-center justify-center gap-2 border-line px-2 text-[14px] font-medium tracking-[-0.03em] transition-colors sm:min-h-14 sm:text-[16px] [&:not(:first-child)]:border-l ${active ? 'bg-white text-ink' : 'bg-[#fafafa] text-faint hover:text-ink'}`}
+                >
+                  <span className="hidden size-7 shrink-0 place-items-center rounded-[7px] sm:grid" style={{ background: m.soft, color: m.color }}>
+                    <Icon size={15} strokeWidth={2} />
+                  </span>
+                  <span className="truncate">{x.state.idea.name}</span>
+                  {active && (
+                    <span className="absolute bottom-0 left-1/2 h-0.5 w-14 -translate-x-1/2 overflow-hidden rounded-full bg-line">
+                      <motion.span
+                        key={`${i}-${cycle}`}
+                        className="block h-full origin-left"
+                        style={{ background: m.color }}
+                        initial={{ scaleX: reduce ? 1 : 0 }}
+                        animate={{ scaleX: 1 }}
+                        transition={{ duration: reduce ? 0 : TAB_MS / 1000, ease: 'linear' }}
+                      />
+                    </span>
+                  )}
+                </button>
+              );
+            })}
+          </div>
+          <div className="bg-bg p-2.5 text-left sm:p-4">
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={f.key}
+                initial={{ opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -6, transition: { duration: 0.14 } }}
+                transition={{ duration: 0.4, ease }}
+                className="grid gap-2.5 sm:gap-3 lg:grid-cols-2"
+              >
+                <div className="flex min-w-0 flex-col gap-2.5 sm:gap-3">
+                  <VerdictCard result={f.result} week={f.week} state={f.state} compact />
+                  <div className="card flex-1 px-4 py-3.5">
+                    <p className="text-[14px] font-semibold tracking-[-0.03em]">Kill criteria</p>
+                    <ul className="mt-2 flex flex-col gap-2">
+                      {f.state.criteria.map((c) => {
+                        const st = f.result.criteriaStatus.find((x) => x.id === c.id)!.status;
+                        const m = CRITERION_META[st];
+                        const pct = Math.min(100, (c.current / c.target) * 100);
+                        return (
+                          <li key={c.id} className="flex items-center gap-3">
+                            <span className="w-[64px] shrink-0 rounded-full px-2 py-0.5 text-center text-[11px] font-semibold" style={{ color: m.color, background: m.soft }}>{m.label}</span>
+                            <span className="min-w-0 flex-1 truncate text-[13px] font-medium tracking-[-0.02em]">{c.comparison === 'at least' ? 'At least' : 'At most'} {c.target} {c.unit} {c.metric}</span>
+                            <span className="hidden h-1.5 w-20 shrink-0 overflow-hidden rounded-full bg-raise sm:block">
+                              <motion.span className="block h-full rounded-full" style={{ background: m.color }} initial={{ width: 0 }} animate={{ width: `${pct}%` }} transition={{ duration: 0.8, delay: 0.3, ease }} />
+                            </span>
+                            <span className="num w-10 shrink-0 text-right text-[12px] font-medium text-mute"><b className="text-ink">{c.current}</b>/{c.target}</span>
+                          </li>
+                        );
+                      })}
+                    </ul>
+                  </div>
+                </div>
+                <EffortProofBars state={f.state} result={f.result} week={f.week} />
+              </motion.div>
+            </AnimatePresence>
+          </div>
+        </div>
+        <p className="mt-4 truncate px-2 text-center text-[13px] font-medium tracking-[-0.02em] text-[#7a3a22]">
+          <span className="rounded-full bg-white/70 px-2 py-0.5 font-semibold">Example data</span>
+          <span className="ml-2">{f.state.idea.name}: {f.state.idea.description}</span>
+        </p>
+      </motion.div>
+    </div>
   );
 }

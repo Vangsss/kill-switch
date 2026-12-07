@@ -58,7 +58,7 @@ export function SignalForm({ api, onDone }: { api: AppApi; onDone?: () => void }
           label="Sentiment"
           value={sentiment}
           onChange={setSentiment}
-          colorFor={(v) => (v === 'positive' ? '#22C55E' : v === 'negative' ? '#EF4444' : '#A1A1AA')}
+          colorFor={(v) => (v === 'positive' ? '#16A34A' : v === 'negative' ? '#DC2626' : '#8F8F8F')}
           options={[{ value: 'positive', label: 'Positive' }, { value: 'neutral', label: 'Neutral' }, { value: 'negative', label: 'Negative' }]}
         />
       </div>

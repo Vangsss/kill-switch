@@ -28,8 +28,8 @@ export function AdoptionStrip({ state }: { state: State }) {
           return (
             <div key={r.group} className={`flex items-center gap-3 rounded-xl border px-3.5 py-2.5 sm:flex-col sm:items-stretch sm:gap-0 sm:p-3 ${early ? 'border-line-2 bg-raise' : 'border-line bg-well'}`}>
               <div className="order-last flex h-[36px] items-end justify-center gap-1 sm:order-none sm:h-[72px]">
-                <Col n={r.positive} max={max} color="#22C55E" label="positive" />
-                <Col n={r.negative} max={max} color="#EF4444" label="negative" />
+                <Col n={r.positive} max={max} color="#16A34A" label="positive" />
+                <Col n={r.negative} max={max} color="#DC2626" label="negative" />
               </div>
               <div className="min-w-0 flex-1 sm:mt-2 sm:flex-none sm:text-center">
                 <p className="text-[14px] font-medium leading-5 sm:text-[12px] sm:leading-4">{ADOPTER_INFO[r.group].label}</p>

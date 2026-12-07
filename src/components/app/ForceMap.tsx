@@ -28,7 +28,7 @@ export function ForceMap({ state }: { state: State }) {
           <p className="eyebrow mb-2">{g}</p>
           <motion.div className="grid grid-cols-2 gap-1.5 sm:grid-cols-3 xl:grid-cols-6" initial="h" animate="s" variants={{ h: {}, s: { transition: { staggerChildren: 0.03 } } }}>
             {rows.filter((r) => TAG_INFO[r.tag].group === g).map((r) => {
-              const color = r.count === 0 ? null : r.balance > 0 ? '#22C55E' : r.balance < 0 ? '#EF4444' : '#A1A1AA';
+              const color = r.count === 0 ? null : r.balance > 0 ? '#16A34A' : r.balance < 0 ? '#DC2626' : '#8F8F8F';
               const alpha = Math.min(0.28, 0.08 + Math.abs(r.balance) * 0.04);
               return (
                 <motion.button
@@ -39,14 +39,14 @@ export function ForceMap({ state }: { state: State }) {
                   onClick={() => setOpen(r.tag)}
                   className="flex min-h-[78px] min-w-0 flex-col justify-between gap-2 rounded-xl border p-3 text-left transition-colors hover:brightness-125"
                   style={{
-                    borderColor: color ? `${color}55` : '#26262B',
-                    background: color ? `color-mix(in srgb, ${color} ${Math.round(alpha * 100)}%, #141416)` : '#1B1B1F',
+                    borderColor: color ? `${color}55` : '#E3E3E3',
+                    background: color ? `color-mix(in srgb, ${color} ${Math.round(alpha * 100)}%, #FFFFFF)` : '#F7F7F7',
                   }}
                   aria-label={`${TAG_INFO[r.tag].label}: ${r.count} signals, balance ${r.balance}`}
                 >
-                  <span className="text-[13px] font-medium leading-4" style={{ color: color ? '#F4F4F5' : '#8A8A93' }}>{TAG_INFO[r.tag].label}</span>
+                  <span className="text-[13px] font-medium leading-4" style={{ color: color ? '#171717' : '#8F8F8F' }}>{TAG_INFO[r.tag].label}</span>
                   <span className="flex items-baseline justify-between">
-                    <span className="num text-[20px] font-[620] tracking-[-0.03em]" style={{ color: color ?? '#52525B' }}>{r.count ? (r.balance > 0 ? `+${r.balance}` : r.balance) : '–'}</span>
+                    <span className="num text-[20px] font-semibold tracking-[-0.03em]" style={{ color: color ?? '#C4C4C4' }}>{r.count ? (r.balance > 0 ? `+${r.balance}` : r.balance) : '–'}</span>
                     <span className="num text-[11px] text-faint">{r.count} sig.</span>
                   </span>
                 </motion.button>
@@ -63,7 +63,7 @@ export function ForceMap({ state }: { state: State }) {
           <ul className="mt-4 flex flex-col gap-2">
             {list.map((s) => (
               <li key={s.id} className="well flex gap-3 p-3.5">
-                <span className="mt-1.5 size-2 shrink-0 rounded-full" style={{ background: s.sentiment === 'positive' ? '#22C55E' : s.sentiment === 'negative' ? '#EF4444' : '#A1A1AA' }} />
+                <span className="mt-1.5 size-2 shrink-0 rounded-full" style={{ background: s.sentiment === 'positive' ? '#16A34A' : s.sentiment === 'negative' ? '#DC2626' : '#8F8F8F' }} />
                 <div>
                   <p className="text-[14px] leading-5">{s.what}</p>
                   <p className="num mt-0.5 text-[12px] text-faint">Week {s.week} · {s.sentiment} · strength {s.strength}</p>

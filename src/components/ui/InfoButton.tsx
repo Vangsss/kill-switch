@@ -14,9 +14,9 @@ export function InfoButton({ theory }: { theory: Theory }) {
           setOpen(true);
         }}
         aria-label={`What is ${theory.name}?`}
-        className="relative -my-2 grid size-8 place-items-center rounded-full after:absolute after:-inset-1.5 after:content-[''] text-accent-ink/80 transition-colors hover:text-white"
+        className="relative -my-2 grid size-8 place-items-center rounded-full after:absolute after:-inset-1.5 after:content-[''] text-faint transition-colors hover:text-ink"
       >
-        <span className="grid size-[18px] place-items-center rounded-full bg-[#2a2450]">
+        <span className="grid size-[18px] place-items-center rounded-full bg-raise">
           <Info size={12} strokeWidth={2.4} />
         </span>
       </button>

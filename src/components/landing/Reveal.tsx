@@ -1,27 +1,37 @@
 import { motion } from 'motion/react';
 import type { ReactNode } from 'react';
 
-/** Fades and rises in once when scrolled into view (under 400 ms). */
+const EASE = [0.26, 0.32, 0.14, 1] as const;
+
+/** Rises out of a light blur once when scrolled into view (kept under 400 ms, per the brief). */
 export function Reveal({ children, delay = 0, className = '' }: { children: ReactNode; delay?: number; className?: string }) {
   return (
     <motion.div
       className={className}
-      initial={{ opacity: 0, y: 16 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: '-60px' }}
-      transition={{ duration: 0.38, delay, ease: [0.16, 1, 0.3, 1] }}
+      initial={{ opacity: 0, y: 14, filter: 'blur(6px)' }}
+      whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+      viewport={{ once: true, margin: '-12% 0px' }}
+      transition={{ duration: 0.4, delay, ease: EASE }}
     >
       {children}
     </motion.div>
   );
 }
 
-export function SectionHead({ eyebrow, title, sub }: { eyebrow: string; title: ReactNode; sub?: string }) {
+/** Kaching section: a full-width band, the 1200 rail inside it, one top rule. */
+export function Band({ id, children, className = '', white = false }: { id?: string; children: ReactNode; className?: string; white?: boolean }) {
   return (
-    <Reveal className="max-w-[640px]">
-      <p className="text-[13px] font-medium text-accent-ink">{eyebrow}</p>
-      <h2 className="mt-3 text-[32px] font-[620] leading-[1.05] tracking-[-0.04em] sm:text-[44px]">{title}</h2>
-      {sub && <p className="mt-4 text-[17px] leading-[26px] text-mute">{sub}</p>}
+    <section id={id} className={`scroll-mt-4 border-t border-line ${white ? 'bg-white' : 'bg-bg'}`}>
+      <div className={`rail px-5 py-16 sm:px-8 sm:py-20 ${className}`}>{children}</div>
+    </section>
+  );
+}
+
+export function SectionHead({ title, sub, center = false }: { title: ReactNode; sub?: string; center?: boolean }) {
+  return (
+    <Reveal className={center ? 'mx-auto max-w-[620px] text-center' : 'max-w-[620px]'}>
+      <h2 className="text-[30px] leading-[1.15] font-semibold tracking-[-0.06em] text-ink sm:text-[36px]">{title}</h2>
+      {sub && <p className="lead mt-3 text-[16px] sm:text-[18px]">{sub}</p>}
     </Reveal>
   );
 }

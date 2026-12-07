@@ -13,12 +13,12 @@ export function CardHead({ title, icon, right, sub }: { title: string; icon?: Re
     <div className="flex flex-wrap items-start justify-between gap-x-3 gap-y-2">
       <div className="flex min-w-0 flex-1 basis-[190px] items-center gap-2.5">
         {icon && (
-          <span className="grid size-8 shrink-0 place-items-center rounded-[10px] border border-line-2 bg-raise text-mute shadow-[inset_0_1px_0_rgb(255_255_255/0.06)]">
+          <span className="grid size-8 shrink-0 place-items-center rounded-[10px] border border-line bg-well text-mute">
             {icon}
           </span>
         )}
         <div className="min-w-0">
-          <h2 className="truncate text-[15px] font-[560] leading-5 tracking-[-0.01em] text-ink">{title}</h2>
+          <h2 className="truncate text-[16px] font-semibold leading-5 tracking-[-0.035em] text-ink">{title}</h2>
           {sub && <p className="text-[13px] leading-[18px] text-faint">{sub}</p>}
         </div>
       </div>

@@ -66,7 +66,7 @@ export function ConnectClaude({ api }: { api: AppApi }) {
     <div className="flex flex-col gap-4 lg:gap-5">
       <div>
         <p className="eyebrow">Claude</p>
-        <h1 className="mt-1 text-[26px] font-[620] leading-8 tracking-[-0.035em] sm:text-[32px] sm:leading-10">Connect to Claude</h1>
+        <h1 className="mt-1 text-[26px] font-semibold leading-8 tracking-[-0.035em] sm:text-[32px] sm:leading-10">Connect to Claude</h1>
         <p className="mt-1 max-w-[620px] text-[15px] leading-[22px] text-mute">Kill Switch ships an MCP server. Claude can read your verdict and log work and signals while you build. You swap data with one JSON file.</p>
       </div>
 
@@ -148,8 +148,8 @@ function Stat({ n, label }: { n: number; label: string }) {
 
 function CodeBlock({ text }: { text: string }) {
   return (
-    <div className="relative rounded-xl border border-line bg-[#0d0d0f]">
-      <pre className="overflow-x-auto p-4 pr-14 font-mono text-[12.5px] leading-5 text-[#d4d4d8]"><code>{text}</code></pre>
+    <div className="relative rounded-xl border border-line bg-[#ffffff]">
+      <pre className="overflow-x-auto p-4 pr-14 font-mono text-[12.5px] leading-5 text-[#525252]"><code>{text}</code></pre>
       <div className="absolute top-1.5 right-1.5"><CopyButton text={text} label="Copy" /></div>
     </div>
   );
@@ -174,7 +174,7 @@ export function CopyButton({ text, label }: { text: string; label: string }) {
     setTimeout(() => setDone(false), 1400);
   };
   return (
-    <button type="button" onClick={copy} aria-label={label} className="grid size-11 shrink-0 place-items-center rounded-lg text-faint transition-colors hover:bg-white/5 hover:text-ink">
+    <button type="button" onClick={copy} aria-label={label} className="grid size-11 shrink-0 place-items-center rounded-lg text-faint transition-colors hover:bg-black/[0.04] hover:text-ink">
       {done ? <Check size={16} className="text-keep" /> : <Copy size={16} />}
     </button>
   );
