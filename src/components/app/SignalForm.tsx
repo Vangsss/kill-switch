@@ -29,10 +29,12 @@ export function SignalForm({ api, onDone }: { api: AppApi; onDone?: () => void }
     if (person && !adopter) errs.adopter = 'Pick which adopter group this person is in.';
     setErrors(errs);
     if (Object.keys(errs).length) return;
+    const id = uid('s');
+    const d = strength * (sentiment === 'positive' ? 1 : sentiment === 'negative' ? -1 : 0);
     api.update((s) => ({
       ...s,
-      signals: [...s.signals, { id: uid('s'), date, week: weekOf(s.idea.createdAt, date), what: what.trim(), sentiment, strength, tag: tag!, adopter: person ? adopter : null, source: 'app' }],
-    }), 'Market signal saved');
+      signals: [...s.signals, { id, date, week: weekOf(s.idea.createdAt, date), what: what.trim(), sentiment, strength, tag: tag!, adopter: person ? adopter : null, source: 'app' }],
+    }), 'Market signal saved', { kind: 'signal', id, delta: d > 0 ? `+${d}` : d < 0 ? `${d}` : '±0' });
     setWhat('');
     setTag(null);
     setPerson(false);

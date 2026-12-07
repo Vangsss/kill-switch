@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react';
-import { Download, Upload, RotateCcw, UserRound, Settings as SettingsIcon, Lightbulb, Compass } from 'lucide-react';
+import { Download, Upload, RotateCcw, UserRound, Settings as SettingsIcon, Lightbulb, Compass, Plus, Trash2 } from 'lucide-react';
 import { Slider } from '../ui/Slider';
 import type { AppApi } from './App';
 import { downloadState, readStateFile } from '../../lib/storage';
@@ -11,7 +11,7 @@ import { useToast } from '../ui/Toast';
 export function Settings({ api }: { api: AppApi }) {
   const toast = useToast();
   const file = useRef<HTMLInputElement>(null);
-  const [confirm, setConfirm] = useState<'reset' | 'example' | null>(null);
+  const [confirm, setConfirm] = useState(false);
 
   const onImport = async (f: File | undefined) => {
     if (!f) return;
@@ -28,8 +28,8 @@ export function Settings({ api }: { api: AppApi }) {
         <p className="mt-1 text-[15px] leading-[22px] font-medium tracking-[-0.02em] text-mute">Everything is stored in this browser only. No account, no server database.</p>
       </div>
       <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-4 lg:grid-cols-2 lg:gap-5">
-        <IdeaForm api={api} />
-        <StrategyForm api={api} />
+        <IdeaForm key={api.state.idea.id} api={api} />
+        <StrategyForm key={api.state.idea.id} api={api} />
       </div>
       <Card className="p-5 sm:p-6">
         <CardHead title="Backup" icon={<SettingsIcon size={16} />} sub="Move your data between devices, or keep a copy" />
@@ -40,31 +40,26 @@ export function Settings({ api }: { api: AppApi }) {
         </div>
       </Card>
       <Card className="p-5 sm:p-6">
-        <CardHead title="Start over" icon={<RotateCcw size={16} />} sub="Begin a new idea, or load the example founder" />
-        <div className="mt-4 grid gap-2 sm:grid-cols-2">
-          <Button variant="secondary" icon={<UserRound size={16} />} onClick={() => setConfirm('example')}>Load example</Button>
-          <Button variant="secondary" className="!text-kill" icon={<RotateCcw size={16} />} onClick={() => setConfirm('reset')}>Start a new idea</Button>
+        <CardHead title="Ideas" icon={<RotateCcw size={16} />} sub="Start another idea, open the example, or delete this one" />
+        <div className="mt-4 grid gap-2 sm:grid-cols-3">
+          <Button variant="primary" icon={<Plus size={16} />} onClick={api.newIdea}>Start a new idea</Button>
+          <Button variant="secondary" icon={<UserRound size={16} />} onClick={api.openIdeas}>All ideas</Button>
+          <Button variant="secondary" className="!text-kill" icon={<Trash2 size={16} />} onClick={() => setConfirm(true)}>Delete this idea</Button>
         </div>
       </Card>
       <Modal
-        open={!!confirm}
-        onClose={() => setConfirm(null)}
-        title={confirm === 'reset' ? 'Start a new idea?' : 'Load the example founder?'}
+        open={confirm}
+        onClose={() => setConfirm(false)}
+        title={`Delete ${api.state.idea.name}?`}
         footer={
           <>
-            <Button variant="ghost" onClick={() => setConfirm(null)}>Cancel</Button>
-            {confirm === 'reset' ? (
-              <Button variant="danger" onClick={() => { setConfirm(null); api.reset(); }}>Delete and start over</Button>
-            ) : (
-              <Button variant="primary" onClick={() => { setConfirm(null); api.loadExample(); }}>Load example</Button>
-            )}
+            <Button variant="ghost" onClick={() => setConfirm(false)}>Cancel</Button>
+            <Button variant="danger" onClick={() => { setConfirm(false); api.deleteCurrent(); }}>Delete idea</Button>
           </>
         }
       >
         <p className="text-[15px] leading-[22px] text-mute">
-          {confirm === 'reset'
-            ? 'This removes your current idea, criteria, logs and check-ins from this browser, then opens setup for a new idea. It cannot be undone, so export first if you want a copy.'
-            : 'This replaces your current data with StudyBuddy, a fake example founder. Export first if you want to keep yours.'}
+          Its criteria, logs and check-ins are removed from this browser and cannot be brought back. Export first if you want a copy. Your other ideas stay.
         </p>
       </Modal>
     </div>

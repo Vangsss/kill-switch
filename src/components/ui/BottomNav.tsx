@@ -1,5 +1,5 @@
 import { motion } from 'motion/react';
-import { LayoutGrid, Plus, CalendarCheck, ChartNoAxesColumn, Sparkle, Settings as SettingsIcon } from 'lucide-react';
+import { ChevronsUpDown, LayoutGrid, Plus, CalendarCheck, ChartNoAxesColumn, Sparkle, Settings as SettingsIcon } from 'lucide-react';
 import type { Screen } from '../app/App';
 import { Logo } from './Logo';
 
@@ -59,18 +59,21 @@ export function BottomNav({ screen, go }: { screen: Screen; go: (s: Screen) => v
 }
 
 /** The same items in a side bar on desktop. */
-export function SideNav({ screen, go, ideaName, isExample }: { screen: Screen; go: (s: Screen) => void; ideaName: string; isExample: boolean }) {
+export function SideNav({ screen, go, ideaName, isExample, onIdeas, count }: { screen: Screen; go: (s: Screen) => void; ideaName: string; isExample: boolean; onIdeas: () => void; count: number }) {
   const items = [...NAV, { id: 'settings' as Screen, label: 'Settings', icon: SettingsIcon }];
   return (
     <aside className="sticky top-0 hidden h-dvh w-[236px] shrink-0 flex-col border-r border-line bg-white px-3 py-5 lg:flex">
       <a href="/" className="mb-5 flex min-h-11 items-center px-2.5" aria-label="Kill Switch home">
         <Logo size={22} />
       </a>
-      <div className="mb-4 rounded-[14px] border border-line bg-well px-3 py-2.5">
-        <p className="eyebrow">Your idea</p>
-        <p className="truncate text-[15px] font-semibold tracking-[-0.03em]">{ideaName}</p>
-        {isExample && <p className="mt-0.5 text-[12px] font-medium text-clay">Example data</p>}
-      </div>
+      <button type="button" onClick={onIdeas} className="group mb-4 flex w-full items-center gap-2 rounded-[14px] border border-line bg-well px-3 py-2.5 text-left transition-colors hover:border-line-2">
+        <span className="min-w-0 flex-1">
+          <span className="eyebrow block">{count > 1 ? `Your ideas · ${count}` : 'Your idea'}</span>
+          <span className="block truncate text-[15px] font-semibold tracking-[-0.03em]">{ideaName}</span>
+          {isExample ? <span className="mt-0.5 block text-[12px] font-medium text-clay">Example data</span> : <span className="mt-0.5 block text-[12px] font-medium text-faint group-hover:text-mute">Switch or start new</span>}
+        </span>
+        <ChevronsUpDown size={15} className="shrink-0 text-faint" />
+      </button>
       <ul className="flex flex-col gap-0.5">
         {items.map((n) => {
           const active = screen === n.id;

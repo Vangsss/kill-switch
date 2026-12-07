@@ -18,7 +18,7 @@ const STEPS = ['Idea', 'Strategy', 'Kill criteria', 'Passion'];
 
 type Draft = Omit<KillCriterion, 'id' | 'changeLog'>;
 
-export function Setup({ onDone, onLoadExample }: { onDone: (s: State) => void; onLoadExample: () => void }) {
+export function Setup({ onDone, onLoadExample, onCancel }: { onDone: (s: State) => void; onLoadExample: () => void; onCancel?: () => void }) {
   const [step, setStep] = useState(0);
   const [dir, setDir] = useState(1);
   const [name, setName] = useState('');
@@ -184,7 +184,7 @@ export function Setup({ onDone, onLoadExample }: { onDone: (s: State) => void; o
         </div>
 
         <div className="sticky bottom-0 mt-8 flex gap-2 bg-[linear-gradient(transparent,#F7F7F7_30%)] pt-4 pb-2">
-          {step > 0 ? <Button variant="secondary" onClick={back} icon={<ArrowLeft size={16} />}>Back</Button> : <Button variant="ghost" onClick={() => (location.href = '/')}>Cancel</Button>}
+          {step > 0 ? <Button variant="secondary" onClick={back} icon={<ArrowLeft size={16} />}>Back</Button> : <Button variant="ghost" onClick={() => (onCancel ? onCancel() : (location.href = '/'))}>Cancel</Button>}
           <Button variant="primary" className="flex-1" onClick={next} aria-disabled={!canNext}>
             {step === 3 ? 'Set my kill switch' : 'Next'} {step === 3 ? <Check size={16} /> : <ArrowRight size={16} />}
           </Button>
@@ -205,17 +205,6 @@ function StratField({ id, label, sub, value, set, ph, check, show }: { id: strin
 }
 
 function CriteriaStep({ criteria, setCriteria, tried }: { criteria: KillCriterion[]; setCriteria: (c: KillCriterion[]) => void; tried: boolean }) {
-  const empty: Draft = { metric: '', unit: '', comparison: 'at least', target: 5, deadlineWeek: 2, current: 0 };
-  const [d, setD] = useState<Draft>(empty);
-  const [err, setErr] = useState<string | null>(null);
-  const add = () => {
-    if (d.metric.trim().length < 3) return setErr('Say what you count, for example "say they would use it".');
-    if (!Number.isFinite(d.target) || d.target < 0) return setErr('Target must be 0 or more.');
-    if (!Number.isInteger(d.deadlineWeek) || d.deadlineWeek < 1 || d.deadlineWeek > 52) return setErr('Deadline must be a week from 1 to 52.');
-    setErr(null);
-    setCriteria([...criteria, { ...d, metric: d.metric.trim(), unit: d.unit.trim(), id: uid('c'), changeLog: [] }]);
-    setD(empty);
-  };
   return (
     <section>
       <h1 className="display text-[32px] sm:text-[40px]">Your kill criteria</h1>
@@ -228,7 +217,7 @@ function CriteriaStep({ criteria, setCriteria, tried }: { criteria: KillCriterio
       <ul className="mt-5 flex flex-col gap-2">
         <AnimatePresence initial={false}>
           {criteria.map((c) => (
-            <motion.li key={c.id} layout initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, x: -10 }} className="card flex items-center gap-3 py-2 pr-2 pl-4">
+            <motion.li key={c.id} layout initial={{ opacity: 0, y: 8, scale: 0.98 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, x: -10 }} className="card flex items-center gap-3 py-2 pr-2 pl-4">
               <Power size={16} className="shrink-0 text-kill" />
               <p className="flex-1 text-[14px] leading-5">{c.comparison === 'at least' ? 'At least' : 'At most'} <b className="num">{c.target}</b> {c.unit} {c.metric}, by week <b className="num">{c.deadlineWeek}</b></p>
               <button type="button" aria-label="Remove criterion" onClick={() => setCriteria(criteria.filter((x) => x.id !== c.id))} className="grid size-11 place-items-center rounded-lg text-faint hover:bg-black/[0.04] hover:text-kill"><Trash2 size={16} /></button>
@@ -239,32 +228,50 @@ function CriteriaStep({ criteria, setCriteria, tried }: { criteria: KillCriterio
 
       <div className="card mt-3 p-4 sm:p-5">
         <p className="text-[15px] font-semibold">Add a criterion</p>
-        <div className="mt-3 flex flex-col gap-3">
-          <Segmented label="Comparison" value={d.comparison} onChange={(v) => setD({ ...d, comparison: v })} options={[{ value: 'at least', label: 'At least' }, { value: 'at most', label: 'At most' }]} />
-          <div className="grid grid-cols-[96px_1fr] gap-3">
-            <div>
-              <label className="label" htmlFor="c-target">Target</label>
-              <input id="c-target" className="field num" type="number" min={0} value={d.target} onChange={(e) => setD({ ...d, target: Number(e.target.value) })} />
-            </div>
-            <div>
-              <label className="label" htmlFor="c-unit">Unit</label>
-              <input id="c-unit" className="field" placeholder="of 20 interviewed students" value={d.unit} onChange={(e) => setD({ ...d, unit: e.target.value })} />
-            </div>
-          </div>
-          <div>
-            <label className="label" htmlFor="c-metric">Metric</label>
-            <input id="c-metric" className="field" placeholder="say they would use it" value={d.metric} onChange={(e) => setD({ ...d, metric: e.target.value })} />
-          </div>
-          <div>
-            <label className="label" htmlFor="c-week">Deadline week</label>
-            <input id="c-week" className="field num" type="number" min={1} max={52} value={d.deadlineWeek} onChange={(e) => setD({ ...d, deadlineWeek: Number(e.target.value) })} />
-          </div>
-          <p className="hint">Reads as: {d.comparison} {d.target} {d.unit || '…'} {d.metric || '…'}, by week {d.deadlineWeek}.</p>
-          {err && <p role="alert" className="text-[13px] text-kill">{err}</p>}
-          <Button variant="secondary" icon={<Plus size={16} />} onClick={add}>Add criterion</Button>
-        </div>
+        <div className="mt-3"><NewCriterionForm onAdd={(c) => setCriteria([...criteria, c])} /></div>
       </div>
       {tried && criteria.length < 2 && <p role="alert" className="mt-3 text-[14px] text-kill">Add at least 2 kill criteria ({criteria.length} so far).</p>}
     </section>
+  );
+}
+
+/** One kill criterion, written as a sentence: at least/at most, target, unit, metric, deadline week. */
+export function NewCriterionForm({ onAdd, cta = 'Add criterion', defaultWeek = 2 }: { onAdd: (c: KillCriterion) => void; cta?: string; defaultWeek?: number }) {
+  const empty: Draft = { metric: '', unit: '', comparison: 'at least', target: 5, deadlineWeek: defaultWeek, current: 0 };
+  const [d, setD] = useState<Draft>(empty);
+  const [err, setErr] = useState<string | null>(null);
+  const add = () => {
+    if (d.metric.trim().length < 3) return setErr('Say what you count, for example "say they would use it".');
+    if (!Number.isFinite(d.target) || d.target < 0) return setErr('Target must be 0 or more.');
+    if (!Number.isInteger(d.deadlineWeek) || d.deadlineWeek < 1 || d.deadlineWeek > 52) return setErr('Deadline must be a week from 1 to 52.');
+    setErr(null);
+    onAdd({ ...d, metric: d.metric.trim(), unit: d.unit.trim(), id: uid('c'), changeLog: [] });
+    setD(empty);
+  };
+  return (
+    <div className="flex flex-col gap-3">
+      <Segmented label="Comparison" value={d.comparison} onChange={(v) => setD({ ...d, comparison: v })} options={[{ value: 'at least', label: 'At least' }, { value: 'at most', label: 'At most' }]} />
+      <div className="grid grid-cols-[96px_1fr] gap-3">
+        <div>
+          <label className="label" htmlFor="c-target">Target</label>
+          <input id="c-target" className="field num" type="number" min={0} value={d.target} onChange={(e) => setD({ ...d, target: Number(e.target.value) })} />
+        </div>
+        <div>
+          <label className="label" htmlFor="c-unit">Unit</label>
+          <input id="c-unit" className="field" placeholder="of 20 interviewed students" value={d.unit} onChange={(e) => setD({ ...d, unit: e.target.value })} />
+        </div>
+      </div>
+      <div>
+        <label className="label" htmlFor="c-metric">Metric</label>
+        <input id="c-metric" className="field" placeholder="say they would use it" value={d.metric} onChange={(e) => setD({ ...d, metric: e.target.value })} />
+      </div>
+      <div>
+        <label className="label" htmlFor="c-week">Deadline week</label>
+        <input id="c-week" className="field num" type="number" min={1} max={52} value={d.deadlineWeek} onChange={(e) => setD({ ...d, deadlineWeek: Number(e.target.value) })} />
+      </div>
+      <p className="hint">Reads as: {d.comparison} {d.target} {d.unit || '…'} {d.metric || '…'}, by week {d.deadlineWeek}.</p>
+      {err && <p role="alert" className="text-[13px] text-kill">{err}</p>}
+      <Button variant="secondary" icon={<Plus size={16} />} onClick={add}>{cta}</Button>
+    </div>
   );
 }

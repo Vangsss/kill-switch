@@ -24,10 +24,12 @@ export function BuildLogForm({ api, onDone }: { api: AppApi; onDone?: () => void
     if (hours.trim() === '' || !Number.isFinite(h) || h <= 0 || h > 24) errs.hours = 'Hours must be more than 0 and at most 24 per entry.';
     setErrors(errs);
     if (Object.keys(errs).length) return;
+    const id = uid('b');
+    const hh = Math.round(h * 10) / 10;
     api.update((s) => ({
       ...s,
-      buildLogs: [...s.buildLogs, { id: uid('b'), date, week: weekOf(s.idea.createdAt, date), what: what.trim(), hours: Math.round(h * 10) / 10, relatedAction: action }],
-    }), `${h}h of build work saved`);
+      buildLogs: [...s.buildLogs, { id, date, week: weekOf(s.idea.createdAt, date), what: what.trim(), hours: hh, relatedAction: action }],
+    }), `${hh}h of build work saved`, { kind: 'build', id, delta: `+${hh}h` });
     setWhat('');
     setHours('');
     setAction(null);

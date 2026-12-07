@@ -82,3 +82,29 @@ export function uid(prefix = 'id') {
   const r = typeof crypto !== 'undefined' && 'randomUUID' in crypto ? crypto.randomUUID().slice(0, 8) : Math.random().toString(36).slice(2, 10);
   return `${prefix}-${r}`;
 }
+
+/**
+ * Other ideas you are not working on right now. The active idea always stays in KEY (the file Claude reads);
+ * switching swaps one in and puts the current one here. Each entry is validated on load.
+ */
+export const SHELF_KEY = 'killswitch:shelf';
+
+export function loadShelf(): State[] {
+  try {
+    const raw = JSON.parse(window.localStorage.getItem(SHELF_KEY) ?? '[]');
+    if (!Array.isArray(raw)) return [];
+    return raw.flatMap((x) => {
+      const r = StateSchema.safeParse(x);
+      return r.success ? [r.data] : [];
+    });
+  } catch {
+    return [];
+  }
+}
+
+export function saveShelf(list: State[]) {
+  try {
+    window.localStorage.setItem(SHELF_KEY, JSON.stringify(list));
+  } catch { /* ignore */ }
+  return list;
+}

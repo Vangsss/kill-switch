@@ -48,7 +48,7 @@ export function Checkin({ api }: { api: AppApi }) {
       signals: noContact
         ? [...s.signals, { id: uid('s'), date: todayISO(), week, what: 'No market contact this week', sentiment: 'negative', strength: 1, tag: 'buyer_power', adopter: null, source: 'checkin' }]
         : s.signals,
-    }), noContact ? 'Check-in saved. No market contact was logged as a negative signal.' : 'Check-in saved');
+    }), noContact ? 'Check-in saved. No market contact was logged as a negative signal.' : 'Check-in saved', { kind: 'checkin', id: checkin.id, delta: noContact ? '-1' : undefined });
     setSavedId(id);
     setLoading(true);
     const next = { ...api.state, checkins: [...api.state.checkins, checkin] };
