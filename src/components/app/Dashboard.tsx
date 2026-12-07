@@ -50,7 +50,7 @@ export function Dashboard({ api, coachOpen, setCoachOpen }: { api: AppApi; coach
 
 function Actions({ api, openCoach }: { api: AppApi; openCoach: () => void }) {
   return (
-    <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+    <div className="grid grid-cols-2 gap-2 sm:grid-cols-4 lg:grid-cols-2 xl:grid-cols-4">
       <Button variant="secondary" onClick={() => api.go('log', { logTab: 'build' })} icon={<Hammer size={16} />} className="!justify-start sm:!justify-center">Log build work</Button>
       <Button variant="secondary" onClick={() => api.go('log', { logTab: 'signal' })} icon={<Radio size={16} />} className="!justify-start sm:!justify-center">Log market signal</Button>
       <Button variant="secondary" onClick={() => api.go('checkin')} icon={<CalendarCheck size={16} />} className="!justify-start sm:!justify-center">Weekly check-in</Button>
