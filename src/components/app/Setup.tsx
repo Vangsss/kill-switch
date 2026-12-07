@@ -65,8 +65,7 @@ export function Setup({ onDone, onLoadExample }: { onDone: (s: State) => void; o
       <div className="mx-auto flex min-h-dvh w-full max-w-[620px] flex-col px-4 pt-5 pb-8 sm:px-6 sm:pt-10">
         <header className="flex items-center justify-between gap-3">
           <a href="/" className="flex min-h-11 items-center gap-2.5" aria-label="Kill Switch home">
-            <Logo size={28} />
-            <span className="text-[16px] font-semibold tracking-[-0.03em]">Kill Switch</span>
+            <Logo size={22} />
           </a>
           <span className="num text-[13px] text-faint">Step {step + 1} of 4</span>
         </header>

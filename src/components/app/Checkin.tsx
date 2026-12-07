@@ -75,9 +75,8 @@ export function Checkin({ api }: { api: AppApi }) {
   return (
     <div className="flex flex-col gap-4 lg:gap-5">
       <div>
-        <p className="eyebrow">Check-in · week {week}</p>
-        <h1 className="mt-1 text-[26px] font-semibold leading-8 tracking-[-0.035em] sm:text-[32px] sm:leading-10">Four honest questions</h1>
-        <p className="mt-1 text-[15px] leading-[22px] text-mute">Five minutes, once a week. Then the coach asks one more.</p>
+        <h1 className="text-[28px] leading-9 font-semibold tracking-[-0.06em] sm:text-[36px] sm:leading-[44px]">Four honest questions</h1>
+        <p className="mt-1 text-[15px] leading-[22px] font-medium tracking-[-0.02em] text-mute">Week {week}. Five minutes, once a week. Then the coach asks one more.</p>
       </div>
       <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-4 lg:grid-cols-[1.2fr_1fr] lg:gap-5">
         <Card className="p-5 sm:p-6">

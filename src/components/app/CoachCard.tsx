@@ -85,7 +85,7 @@ export function CoachCard({ api, result, onClose }: { api: AppApi; result: Verdi
                 </div>
                 <p className="mt-3 text-[16px] leading-[25px] text-ink">
                   {typed}
-                  {!done && <span className="ml-0.5 inline-block h-[18px] w-[2px] translate-y-[3px] animate-pulse bg-accent-ink" />}
+                  {!done && <span className="ml-0.5 inline-block h-[18px] w-[2px] translate-y-[3px] animate-pulse bg-ink" />}
                 </p>
                 {done && (
                   <motion.div initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.25, ease: SETTLE }} className="well mt-4 p-4">

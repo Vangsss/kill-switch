@@ -65,14 +65,21 @@ export function ConnectClaude({ api }: { api: AppApi }) {
   return (
     <div className="flex flex-col gap-4 lg:gap-5">
       <div>
-        <p className="eyebrow">Claude</p>
-        <h1 className="mt-1 text-[26px] font-semibold leading-8 tracking-[-0.035em] sm:text-[32px] sm:leading-10">Connect to Claude</h1>
-        <p className="mt-1 max-w-[620px] text-[15px] leading-[22px] text-mute">Kill Switch ships an MCP server. Claude can read your verdict and log work and signals while you build. You swap data with one JSON file.</p>
+        <h1 className="text-[28px] leading-9 font-semibold tracking-[-0.06em] sm:text-[36px] sm:leading-[44px]">Connect to Claude</h1>
+        <p className="mt-1 max-w-[620px] text-[15px] leading-[22px] font-medium tracking-[-0.02em] text-mute">Kill Switch ships an MCP server. Claude can read your verdict and log work and signals while you build. You swap data with one JSON file.</p>
       </div>
 
+      <Card className="p-5 sm:p-6">
+        <CardHead title="1. Add the server" icon={<Terminal size={16} />} sub="Replace the two paths with yours. Needs Node 22+ and the repo cloned." />
+        <p className="label mt-5">Claude Code</p>
+        <CodeBlock text={CLAUDE_CODE} />
+        <p className="label mt-5">Claude Desktop: claude_desktop_config.json</p>
+        <CodeBlock text={DESKTOP} />
+        <p className="hint mt-3">Tools: get_status, get_logs, add_build_log, add_market_signal, update_criterion, run_checkin, explain_model. Signals Claude adds are marked "via claude".</p>
+      </Card>
       <div className="grid grid-cols-[minmax(0,1fr)] gap-4 lg:grid-cols-2 lg:gap-5">
         <Card className="p-5 sm:p-6">
-          <CardHead title="1. Swap the file" icon={<FileJson size={16} />} sub="The app and Claude share killswitch.json" />
+          <CardHead title="2. Swap the file" icon={<FileJson size={16} />} sub="The app and Claude share killswitch.json" />
           <ol className="mt-4 flex flex-col gap-2.5 text-[14px] leading-5 text-mute">
             <li><span className="text-ink">Export</span> and save the file somewhere Claude can reach it.</li>
             <li>Claude reads and writes that file through the MCP server.</li>
@@ -98,14 +105,6 @@ export function ConnectClaude({ api }: { api: AppApi }) {
         </Card>
       </div>
 
-      <Card className="p-5 sm:p-6">
-        <CardHead title="2. Add the server" icon={<Terminal size={16} />} sub="Replace the two paths with yours. Needs Node 22+ and the repo cloned." />
-        <p className="label mt-5">Claude Code</p>
-        <CodeBlock text={CLAUDE_CODE} />
-        <p className="label mt-5">Claude Desktop: claude_desktop_config.json</p>
-        <CodeBlock text={DESKTOP} />
-        <p className="hint mt-3">Tools: get_status, get_logs, add_build_log, add_market_signal, update_criterion, run_checkin, explain_model. Signals Claude adds are marked "via claude".</p>
-      </Card>
 
       <Modal
         open={!!diff}
