@@ -66,6 +66,15 @@ Names only, never commit values. Copy `.env.example` to `.env` for local use.
 3. In **Settings → Environment Variables**, add `GEMINI_API_KEY` and `GEMINI_MODEL` for Production and Preview, then redeploy.
 4. Pages are static; only `/api/coach` runs as a serverless function.
 
+## Deploy on Hostinger (or any Node host)
+
+Outside Vercel the build makes a standalone Node server (`@astrojs/node`), started by `server.mjs`.
+
+- Build command: `npm run build`
+- Start command: `npm start` (entry file: `server.mjs`)
+- Node 22 or newer. The host's `PORT` is used; `HOST` defaults to `0.0.0.0`.
+- Environment variables: the same two as above, both optional.
+
 ## Use with Claude
 
 Kill Switch has an MCP server (`mcp/server.ts`). It reads and writes one JSON file in exactly the app's format and uses the same verdict code as the app. It is bundled into one file that the site serves, so nobody needs to clone this repo.
