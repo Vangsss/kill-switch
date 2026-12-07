@@ -68,7 +68,7 @@ Names only, never commit values. Copy `.env.example` to `.env` for local use.
 
 ## Deploy on Hostinger (or any Node host)
 
-Outside Vercel the build makes a standalone Node server (`@astrojs/node`), started by `server.mjs`.
+Outside Vercel the build makes a standalone Node server (`@astrojs/node`), started by `server.mjs`. It also copies the site files to the top of `dist/`, so a host that only publishes `dist/` as static files shows the full site too. In that static mode there is no `/api/coach` route, so the coach gives its rule based answer; run it as a Node app to get AI answers.
 
 - Build command: `npm run build`
 - Start command: `npm start` (entry file: `server.mjs`)
