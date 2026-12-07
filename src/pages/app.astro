@@ -1,0 +1,8 @@
+---
+import Base from '../layouts/Base.astro';
+import App from '../components/app/App';
+---
+<Base title="Kill Switch · App">
+  <App client:only="react" />
+  <noscript><p style="padding:24px">Kill Switch needs JavaScript to run.</p></noscript>
+</Base>

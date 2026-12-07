@@ -7,9 +7,11 @@
   },
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build",
+    "build": "astro check && astro build",
     "preview": "astro preview",
-    "astro": "astro"
+    "astro": "astro",
+    "check:example": "tsx scripts/check-example.ts",
+    "mcp": "tsx mcp/server.ts"
   },
   "dependencies": {
     "@astrojs/react": "^7.1.9",
@@ -27,7 +29,9 @@
     "zod": "^4.6.7"
   },
   "devDependencies": {
+    "@astrojs/check": "^0.9.12",
     "@modelcontextprotocol/sdk": "^1.32.2",
-    "tsx": "^4.23.15"
+    "tsx": "^4.23.15",
+    "typescript": "^6.0.3"
   }
 }

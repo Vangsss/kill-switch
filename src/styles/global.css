@@ -1,1 +1,181 @@
 @import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter Variable", "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --color-bg: #0a0a0b;
+  --color-card: #141416;
+  --color-well: #1b1b1f;
+  --color-raise: #222227;
+  --color-line: #26262b;
+  --color-line-2: #313137;
+  --color-ink: #f4f4f5;
+  --color-mute: #a1a1aa;
+  --color-faint: #8a8a93;
+  --color-keep: #22c55e;
+  --color-pivot: #f59e0b;
+  --color-kill: #ef4444;
+  --color-accent: #7c5cff;
+  --color-accent-ink: #b8a6ff;
+  --ease-settle: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@layer base {
+  html {
+    background: var(--color-bg);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-feature-settings: "cv11", "ss01", "ss03";
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    -webkit-tap-highlight-color: transparent;
+    color-scheme: dark;
+  }
+  body {
+    min-height: 100dvh;
+    overflow-wrap: break-word;
+    overflow-x: hidden;
+  }
+  ::selection {
+    background: rgb(124 92 255 / 0.35);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+    border-radius: 10px;
+  }
+  input, textarea, select, button {
+    font: inherit;
+  }
+  h1, h2, h3 {
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+}
+
+@layer components {
+  /* Tactile dark card: 1px ring, a faint top light, a deep soft drop (Kite material). */
+  .card {
+    background: var(--color-card);
+    border: 1px solid var(--color-line);
+    border-radius: 1rem;
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.035), 0 1px 2px rgb(0 0 0 / 0.4), 0 12px 32px -16px rgb(0 0 0 / 0.6);
+  }
+  .well {
+    background: var(--color-well);
+    border: 1px solid var(--color-line);
+    border-radius: 0.75rem;
+  }
+  .num {
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: "tnum", "cv11", "ss01";
+  }
+  .display {
+    font-weight: 620;
+    letter-spacing: -0.045em;
+    line-height: 0.98;
+  }
+  .eyebrow {
+    font-size: 12px;
+    line-height: 16px;
+    font-weight: 500;
+    color: var(--color-faint);
+  }
+  .field {
+    width: 100%;
+    min-width: 0;
+    min-height: 44px;
+    background: var(--color-well);
+    border: 1px solid var(--color-line);
+    border-radius: 0.75rem;
+    padding: 10px 14px;
+    color: var(--color-ink);
+    font-size: 15px;
+    line-height: 22px;
+    transition: border-color 160ms, background 160ms;
+  }
+  .field::placeholder {
+    color: #6b6b74;
+  }
+  .field:hover {
+    border-color: var(--color-line-2);
+  }
+  .field:focus {
+    outline: none;
+    border-color: rgb(124 92 255 / 0.7);
+    background: #1d1b24;
+  }
+  .label {
+    display: block;
+    font-size: 14px;
+    line-height: 20px;
+    font-weight: 500;
+    color: var(--color-ink);
+    margin-bottom: 8px;
+  }
+  .hint {
+    font-size: 13px;
+    line-height: 18px;
+    color: var(--color-faint);
+  }
+  /* Ordered-dither mask used on the gap wedge and the hero field. */
+  .grain {
+    background-image: radial-gradient(rgb(255 255 255 / 0.05) 1px, transparent 1px);
+    background-size: 4px 4px;
+  }
+  .safe-bottom {
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+}
+
+input[type="range"].slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 44px;
+  background: transparent;
+  cursor: pointer;
+}
+input[type="range"].slider::-webkit-slider-runnable-track {
+  height: 6px;
+  border-radius: 99px;
+  background: linear-gradient(to right, var(--color-accent) 0%, var(--color-accent) var(--fill, 50%), var(--color-raise) var(--fill, 50%));
+}
+input[type="range"].slider::-moz-range-track {
+  height: 6px;
+  border-radius: 99px;
+  background: var(--color-raise);
+}
+input[type="range"].slider::-moz-range-progress {
+  height: 6px;
+  border-radius: 99px;
+  background: var(--color-accent);
+}
+input[type="range"].slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 26px;
+  height: 26px;
+  margin-top: -10px;
+  border-radius: 99px;
+  background: #fff;
+  box-shadow: 0 0 0 4px rgb(124 92 255 / 0.35), 0 2px 6px rgb(0 0 0 / 0.5);
+}
+input[type="range"].slider::-moz-range-thumb {
+  width: 26px;
+  height: 26px;
+  border: none;
+  border-radius: 99px;
+  background: #fff;
+  box-shadow: 0 0 0 4px rgb(124 92 255 / 0.35), 0 2px 6px rgb(0 0 0 / 0.5);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
