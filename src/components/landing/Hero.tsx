@@ -93,7 +93,7 @@ export default function Hero() {
             transition={{ duration: 0.8, delay: 0.4, ease }}
             className="mx-auto mt-8 flex max-w-[320px] flex-col justify-center gap-2 sm:max-w-none sm:flex-row"
           >
-            <LinkButton href="/app" variant="primary" size="lg" icon={<ArrowRight size={17} />}>Start your own idea</LinkButton>
+            <LinkButton href="/app?new=1" variant="primary" size="lg" icon={<ArrowRight size={17} />}>Start your own idea</LinkButton>
             <LinkButton href="/app?example=1" variant="secondary" size="lg">Try it with an example founder</LinkButton>
           </motion.div>
           <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.8, delay: 0.55 }} className="mt-4 text-[14px] font-medium tracking-[-0.02em] text-faint">

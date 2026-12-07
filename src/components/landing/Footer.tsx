@@ -27,7 +27,7 @@ export default function Footer() {
                 <h2 className="text-[30px] leading-[1.15] font-semibold tracking-[-0.06em] text-white sm:text-[36px]">Decide when you stop, before you start.</h2>
                 <p className="mx-auto mt-3 max-w-[320px] text-[16px] leading-[22px] font-medium tracking-[-0.03em] text-[#adadad] lg:mx-0">Two minutes of setup. No account. Free.</p>
                 <div className="mx-auto mt-7 flex max-w-[260px] flex-col gap-2 sm:max-w-none sm:flex-row sm:justify-center lg:justify-start">
-                  <a href="/app" className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-[14px] bg-white px-5 text-[17px] font-medium tracking-[-0.03em] text-ink transition-transform active:scale-[0.98]">
+                  <a href="/app?new=1" className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-[14px] bg-white px-5 text-[17px] font-medium tracking-[-0.03em] text-ink transition-transform active:scale-[0.98]">
                     Start your own idea <ArrowRight size={16} />
                   </a>
                   <a href="/app?example=1" className="inline-flex min-h-[46px] items-center justify-center rounded-[14px] border border-white/10 bg-white/5 px-5 text-[17px] font-medium tracking-[-0.03em] text-white transition-colors hover:bg-white/10 active:scale-[0.98]">

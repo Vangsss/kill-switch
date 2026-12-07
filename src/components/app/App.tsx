@@ -96,6 +96,11 @@ function Shell() {
       const { state: s, error } = loadState();
       if (error) toast(error, 'warn');
       setState(s);
+      // ?new=1 ("Start your own idea") always opens onboarding; Cancel goes back to what was saved.
+      if (params.get('new') === '1') {
+        setCreating(true);
+        history.replaceState(null, '', '/app');
+      }
     }
     setScreen(readHash());
     setReady(true);
