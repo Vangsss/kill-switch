@@ -11,7 +11,8 @@
     "preview": "astro preview",
     "astro": "astro",
     "check:example": "tsx scripts/check-example.ts",
-    "mcp": "tsx mcp/server.ts"
+    "mcp": "tsx mcp/server.ts",
+    "test:mcp": "tsx scripts/test-mcp.ts"
   },
   "dependencies": {
     "@astrojs/react": "^7.1.9",
