@@ -50,12 +50,22 @@ export function Dashboard({ api, coachOpen, setCoachOpen }: { api: AppApi; coach
 
 function Actions({ api, openCoach }: { api: AppApi; openCoach: () => void }) {
   return (
-    <div className="grid grid-cols-2 gap-2 sm:grid-cols-4 lg:grid-cols-2 xl:grid-cols-4">
-      <Button variant="secondary" onClick={() => api.go('log', { logTab: 'build' })} icon={<Hammer size={16} />} className="!justify-start sm:!justify-center">Log build work</Button>
-      <Button variant="secondary" onClick={() => api.go('log', { logTab: 'signal' })} icon={<Radio size={16} />} className="!justify-start sm:!justify-center">Log market signal</Button>
-      <Button variant="secondary" onClick={() => api.go('checkin')} icon={<CalendarCheck size={16} />} className="!justify-start sm:!justify-center">Weekly check-in</Button>
-      <Button variant="primary" onClick={openCoach} icon={<MessageSquareQuote size={16} />} className="!justify-start sm:!justify-center">Ask the AI coach</Button>
+    <div className="grid grid-cols-2 gap-2 sm:grid-cols-4 lg:grid-cols-2">
+      <Button variant="secondary" onClick={() => api.go('log', { logTab: 'build' })} icon={<Hammer size={16} />} className="min-w-0 !justify-start !px-3.5 sm:!justify-center sm:!px-4.5"><Short long="Log build work" short="Log work" /></Button>
+      <Button variant="secondary" onClick={() => api.go('log', { logTab: 'signal' })} icon={<Radio size={16} />} className="min-w-0 !justify-start !px-3.5 sm:!justify-center sm:!px-4.5"><Short long="Log market signal" short="Log signal" /></Button>
+      <Button variant="secondary" onClick={() => api.go('checkin')} icon={<CalendarCheck size={16} />} className="min-w-0 !justify-start !px-3.5 sm:!justify-center sm:!px-4.5"><Short long="Weekly check-in" short="Check-in" /></Button>
+      <Button variant="primary" onClick={openCoach} icon={<MessageSquareQuote size={16} />} className="min-w-0 !justify-start !px-3.5 sm:!justify-center sm:!px-4.5"><Short long="Ask the AI coach" short="Ask the coach" /></Button>
     </div>
+  );
+}
+
+/** Full label from sm up, a short one on phones so the icon and text fit a half-width button. */
+function Short({ long, short }: { long: string; short: string }) {
+  return (
+    <>
+      <span className="sm:hidden">{short}</span>
+      <span className="hidden sm:inline">{long}</span>
+    </>
   );
 }
 

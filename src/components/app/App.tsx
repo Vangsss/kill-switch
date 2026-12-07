@@ -157,7 +157,7 @@ function TopBar({ state, go }: { state: State; go: AppApi['go'] }) {
   return (
     <header className="sticky top-0 z-40 border-b border-line bg-bg/85 backdrop-blur-xl">
       <div className="mx-auto flex h-[60px] max-w-[1100px] items-center gap-3 px-4 sm:px-6 lg:px-10">
-        <a href="/" className="lg:hidden" aria-label="Kill Switch home"><Logo size={28} /></a>
+        <a href="/" className="-m-2 grid min-h-11 min-w-11 place-items-center lg:hidden" aria-label="Kill Switch home"><Logo size={28} /></a>
         <div className="min-w-0 flex-1">
           <p className="truncate text-[15px] font-[600] leading-5 tracking-[-0.02em]">{state.idea.name}</p>
           <p className="flex items-center gap-1.5 text-[12px] leading-4 text-faint">

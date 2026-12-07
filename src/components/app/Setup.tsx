@@ -64,7 +64,7 @@ export function Setup({ onDone, onLoadExample }: { onDone: (s: State) => void; o
     <MotionConfig reducedMotion="user">
       <div className="mx-auto flex min-h-dvh w-full max-w-[620px] flex-col px-4 pt-5 pb-8 sm:px-6 sm:pt-10">
         <header className="flex items-center justify-between gap-3">
-          <a href="/" className="flex items-center gap-2.5" aria-label="Kill Switch home">
+          <a href="/" className="flex min-h-11 items-center gap-2.5" aria-label="Kill Switch home">
             <Logo size={28} />
             <span className="text-[16px] font-[620] tracking-[-0.03em]">Kill Switch</span>
           </a>

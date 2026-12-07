@@ -46,7 +46,7 @@ export function SideNav({ screen, go, ideaName, isExample }: { screen: Screen; g
   const items = [...NAV, { id: 'settings' as Screen, label: 'Settings', icon: SettingsIcon }];
   return (
     <aside className="sticky top-0 hidden h-dvh w-[232px] shrink-0 flex-col border-r border-line px-3 py-5 lg:flex">
-      <a href="/" className="flex items-center gap-2.5 px-2.5 pb-6" aria-label="Kill Switch home">
+      <a href="/" className="mb-4 flex min-h-11 items-center gap-2.5 px-2.5" aria-label="Kill Switch home">
         <Logo size={26} />
         <span className="text-[16px] font-[620] tracking-[-0.03em]">Kill Switch</span>
       </a>

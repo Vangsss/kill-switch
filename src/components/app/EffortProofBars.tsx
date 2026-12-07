@@ -126,7 +126,7 @@ function GapChart({ state, week, color }: { state: State; week: number; color: s
         <div className="pointer-events-none absolute inset-x-2 bottom-1 flex justify-between text-[10px] font-medium text-faint">
           {pts.map((d) => <span key={d.week} className="num">W{d.week}</span>)}
         </div>
-        {empty && <p className="absolute inset-0 grid place-items-center text-[13px] text-faint">The gap appears once you log work and signals.</p>}
+        {empty && <p className="absolute inset-x-6 top-1/2 -translate-y-1/2 rounded-lg bg-card/90 px-3 py-2 text-center text-[13px] leading-[18px] text-mute">The gap appears once you log work and signals.</p>}
       </div>
       {!empty && (
         <div className="mt-2 flex flex-wrap gap-1.5">

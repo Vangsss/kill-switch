@@ -5,7 +5,7 @@ import type { Theory } from '../../lib/theory';
 /** Small theory pill with the theory name and an "i" button that explains it. */
 export function Tag({ theory, className = '' }: { theory: Theory; className?: string }) {
   return (
-    <span className={`inline-flex items-center gap-0.5 rounded-full border border-[#3a3360] bg-[#1a1730] py-0.5 pr-0.5 pl-2.5 text-[12px] font-medium leading-4 text-accent-ink ${className}`}>
+    <span className={`inline-flex shrink-0 items-center gap-0.5 whitespace-nowrap rounded-full border border-[#3a3360] bg-[#1a1730] py-0.5 pr-0.5 pl-2.5 text-[12px] font-medium leading-4 text-accent-ink ${className}`}>
       {theory.name}
       <InfoButton theory={theory} />
     </span>

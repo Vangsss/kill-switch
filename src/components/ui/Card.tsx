@@ -10,8 +10,8 @@ export function Card({ children, className = '', as: As = 'section', ...rest }: 
 
 export function CardHead({ title, icon, right, sub }: { title: string; icon?: ReactNode; right?: ReactNode; sub?: string }) {
   return (
-    <div className="flex items-start justify-between gap-3">
-      <div className="flex min-w-0 items-center gap-2.5">
+    <div className="flex flex-wrap items-start justify-between gap-x-3 gap-y-2">
+      <div className="flex min-w-0 flex-1 basis-[190px] items-center gap-2.5">
         {icon && (
           <span className="grid size-8 shrink-0 place-items-center rounded-[10px] border border-line-2 bg-raise text-mute shadow-[inset_0_1px_0_rgb(255_255_255/0.06)]">
             {icon}

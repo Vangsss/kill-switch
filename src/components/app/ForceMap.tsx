@@ -26,7 +26,7 @@ export function ForceMap({ state }: { state: State }) {
       {(['Five Forces', 'PESTEL'] as const).map((g) => (
         <div key={g} className="mt-4">
           <p className="eyebrow mb-2">{g}</p>
-          <motion.div className="grid grid-cols-2 gap-1.5 sm:grid-cols-3 lg:grid-cols-6" initial="h" animate="s" variants={{ h: {}, s: { transition: { staggerChildren: 0.03 } } }}>
+          <motion.div className="grid grid-cols-2 gap-1.5 sm:grid-cols-3 xl:grid-cols-6" initial="h" animate="s" variants={{ h: {}, s: { transition: { staggerChildren: 0.03 } } }}>
             {rows.filter((r) => TAG_INFO[r.tag].group === g).map((r) => {
               const color = r.count === 0 ? null : r.balance > 0 ? '#22C55E' : r.balance < 0 ? '#EF4444' : '#A1A1AA';
               const alpha = Math.min(0.28, 0.08 + Math.abs(r.balance) * 0.04);
@@ -37,7 +37,7 @@ export function ForceMap({ state }: { state: State }) {
                   variants={{ h: { opacity: 0, scale: 0.96 }, s: { opacity: 1, scale: 1, transition: { duration: 0.25, ease: SETTLE } } }}
                   whileTap={{ scale: 0.97 }}
                   onClick={() => setOpen(r.tag)}
-                  className="flex min-h-[78px] flex-col justify-between rounded-xl border p-3 text-left transition-colors hover:brightness-125"
+                  className="flex min-h-[78px] min-w-0 flex-col justify-between gap-2 rounded-xl border p-3 text-left transition-colors hover:brightness-125"
                   style={{
                     borderColor: color ? `${color}55` : '#26262B',
                     background: color ? `color-mix(in srgb, ${color} ${Math.round(alpha * 100)}%, #141416)` : '#1B1B1F',

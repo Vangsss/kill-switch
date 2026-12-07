@@ -18,7 +18,7 @@ export default function Hero() {
   return (
     <MotionConfig reducedMotion="user">
       <header className="relative z-20 mx-auto flex h-[68px] max-w-[1100px] items-center justify-between px-4 sm:px-6">
-        <a href="/" className="flex items-center gap-2.5" aria-label="Kill Switch home">
+        <a href="/" className="flex min-h-11 items-center gap-2.5" aria-label="Kill Switch home">
           <Logo size={28} />
           <span className="text-[16px] font-[620] tracking-[-0.03em]">Kill Switch</span>
         </a>
