@@ -1,5 +1,5 @@
 // AI coach. The only server route. POST only.
-// Order: Gemini (key from env) -> keyless Pollinations -> rule based answer. It never fails the user.
+// Order: Gemini (key from the GEMINI_API_KEY env var) -> keyless Pollinations -> rule based answer. It never fails the user.
 // Never logs the key or the request body.
 import type { APIRoute } from 'astro';
 import { z } from 'zod';
@@ -152,8 +152,8 @@ function parseAnswer(text: string | undefined | null) {
 }
 
 async function tryGemini(system: string, prompt: string) {
-  const key = import.meta.env.GEMINI_API_KEY ?? process.env.GEMINI_API_KEY;
-  const model = import.meta.env.GEMINI_MODEL ?? process.env.GEMINI_MODEL;
+  const key = import.meta.env.GEMINI_API_KEY || process.env.GEMINI_API_KEY;
+  const model = import.meta.env.GEMINI_MODEL || process.env.GEMINI_MODEL || 'gemini-3.8-flash';
   if (!key || !model) return null;
   const res = await withTimeout(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`, {
     method: 'POST',

@@ -11,7 +11,9 @@ import { StateSchema } from '../src/lib/schema';
 const file = path.join(os.tmpdir(), `killswitch-test-${Date.now()}.json`);
 await fs.writeFile(file, JSON.stringify(makeExample(), null, 2));
 
-const transport = new StdioClientTransport({ command: 'npx', args: ['tsx', 'mcp/server.ts'], env: { ...process.env, KILLSWITCH_FILE: file } as Record<string, string> });
+// MCP_SERVER=path/to/killswitch-mcp.mjs tests the bundled single file (what users install) instead of the source.
+const bundle = process.env.MCP_SERVER ? path.resolve(process.env.MCP_SERVER) : undefined;
+const transport = new StdioClientTransport({ command: bundle ? 'node' : 'npx', args: bundle ? [bundle] : ['tsx', 'mcp/server.ts'], cwd: bundle ? os.tmpdir() : undefined, env: { ...process.env, KILLSWITCH_FILE: file } as Record<string, string> });
 const client = new Client({ name: 'test', version: '1.0.0' });
 await client.connect(transport);
 

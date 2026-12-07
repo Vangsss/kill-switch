@@ -12,7 +12,9 @@
     "astro": "astro",
     "check:example": "tsx scripts/check-example.ts",
     "mcp": "tsx mcp/server.ts",
-    "test:mcp": "tsx scripts/test-mcp.ts"
+    "test:mcp": "tsx scripts/test-mcp.ts",
+    "build:mcp": "node scripts/build-mcp.mjs",
+    "test:mcp-bundle": "node scripts/build-mcp.mjs && MCP_SERVER=public/killswitch-mcp.mjs tsx scripts/test-mcp.ts"
   },
   "dependencies": {
     "@astrojs/react": "^7.1.9",

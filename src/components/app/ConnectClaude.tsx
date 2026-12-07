@@ -1,5 +1,5 @@
-import { useRef, useState } from 'react';
-import { Download, Upload, Copy, Check, Terminal, MessageSquare, FileJson } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
+import { Download, Upload, Copy, Check, Terminal, MessageSquare, FileJson, Puzzle } from 'lucide-react';
 import type { AppApi } from './App';
 import type { State } from '../../lib/types';
 import { downloadState, readStateFile } from '../../lib/storage';
@@ -8,16 +8,6 @@ import { Button } from '../ui/Button';
 import { Modal } from '../ui/Modal';
 import { useToast } from '../ui/Toast';
 
-const CLAUDE_CODE = 'claude mcp add killswitch -e KILLSWITCH_FILE=/full/path/to/killswitch.json -- npx tsx /full/path/to/repo/mcp/server.ts';
-const DESKTOP = `{
-  "mcpServers": {
-    "killswitch": {
-      "command": "npx",
-      "args": ["tsx", "/full/path/to/repo/mcp/server.ts"],
-      "env": { "KILLSWITCH_FILE": "/full/path/to/killswitch.json" }
-    }
-  }
-}`;
 const EXAMPLES = [
   'What is my Kill Switch verdict and why?',
   'Log that 4 of 10 people I interviewed today said no, they were early majority',
@@ -52,6 +42,9 @@ export function ConnectClaude({ api }: { api: AppApi }) {
   const toast = useToast();
   const file = useRef<HTMLInputElement>(null);
   const [diff, setDiff] = useState<Diff | null>(null);
+  const [origin, setOrigin] = useState('https://your-kill-switch-site');
+  useEffect(() => setOrigin(location.origin), []);
+  const codeCmd = `curl -fsSL ${origin}/killswitch-mcp.mjs -o ~/killswitch-mcp.mjs\nclaude mcp add killswitch -e KILLSWITCH_FILE=$HOME/Downloads/killswitch.json -- node ~/killswitch-mcp.mjs`;
 
   const onPick = async (f: File | undefined) => {
     if (!f) return;
@@ -66,45 +59,49 @@ export function ConnectClaude({ api }: { api: AppApi }) {
     <div className="flex flex-col gap-4 lg:gap-5">
       <div>
         <h1 className="text-[28px] leading-9 font-semibold tracking-[-0.06em] sm:text-[36px] sm:leading-[44px]">Connect to Claude</h1>
-        <p className="mt-1 max-w-[620px] text-[15px] leading-[22px] font-medium tracking-[-0.02em] text-mute">Kill Switch ships an MCP server. Claude can read your verdict and log work and signals while you build. You swap data with one JSON file.</p>
+        <p className="mt-1 max-w-[620px] text-[15px] leading-[22px] font-medium tracking-[-0.02em] text-mute">Ask Claude for your verdict, or log work and what people said while you talk. Three steps, about two minutes.</p>
+      </div>
+
+      <div className="grid grid-cols-[minmax(0,1fr)] gap-4 lg:grid-cols-2 lg:gap-5">
+        <Card className="p-5 sm:p-6">
+          <CardHead title="1. Save your file" icon={<FileJson size={16} />} sub="Claude works on a copy of your idea: killswitch.json" />
+          <p className="mt-4 text-[14px] leading-5 text-mute">Keep it in Downloads, or anywhere you will find it again. Export again whenever you want Claude to see your latest logs.</p>
+          <Button variant="primary" className="mt-4 w-full sm:w-auto" icon={<Download size={16} />} onClick={() => { downloadState(api.state); toast('Saved killswitch.json'); }}>Export for Claude</Button>
+        </Card>
+
+        <Card className="p-5 sm:p-6">
+          <CardHead title="2. Add Kill Switch to Claude Desktop" icon={<Puzzle size={16} />} sub="One file, no code. Claude Desktop runs it for you." />
+          <ol className="mt-4 flex flex-col gap-1.5 text-[14px] leading-5 text-mute">
+            <li>1. Download the extension and double-click it.</li>
+            <li>2. Claude Desktop asks for your file: pick the killswitch.json from step 1.</li>
+            <li>3. Press Install. Kill Switch shows up under Settings → Extensions.</li>
+          </ol>
+          <a href="/killswitch.mcpb" download="killswitch.mcpb" className="mt-4 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-[12px] border border-line bg-white px-4 text-[15px] font-medium tracking-[-0.03em] shadow-[0_1px_2px_rgb(8_9_12/0.05)] transition-colors hover:bg-bg sm:w-auto">
+            <Download size={16} /> Download killswitch.mcpb
+          </a>
+        </Card>
       </div>
 
       <Card className="p-5 sm:p-6">
-        <CardHead title="1. Add the server" icon={<Terminal size={16} />} sub="Replace the two paths with yours. Needs Node 22+ and the repo cloned." />
-        <p className="label mt-5">Claude Code</p>
-        <CodeBlock text={CLAUDE_CODE} />
-        <p className="label mt-5">Claude Desktop: claude_desktop_config.json</p>
-        <CodeBlock text={DESKTOP} />
-        <p className="hint mt-3">Tools: get_status, get_logs, add_build_log, add_market_signal, update_criterion, run_checkin, explain_model. Signals Claude adds are marked "via claude".</p>
+        <CardHead title="Using Claude Code instead?" icon={<Terminal size={16} />} sub="Paste both lines in your terminal. Needs Node 20 or newer." />
+        <CodeBlock text={codeCmd} />
+        <p className="hint mt-3">Saved the file somewhere else? Change the path after KILLSWITCH_FILE. Tools: get_status, get_logs, add_build_log, add_market_signal, update_criterion, run_checkin, explain_model. Signals Claude adds are marked "via claude".</p>
       </Card>
-      <div className="grid grid-cols-[minmax(0,1fr)] gap-4 lg:grid-cols-2 lg:gap-5">
-        <Card className="p-5 sm:p-6">
-          <CardHead title="2. Swap the file" icon={<FileJson size={16} />} sub="The app and Claude share killswitch.json" />
-          <ol className="mt-4 flex flex-col gap-2.5 text-[14px] leading-5 text-mute">
-            <li><span className="text-ink">Export</span> and save the file somewhere Claude can reach it.</li>
-            <li>Claude reads and writes that file through the MCP server.</li>
-            <li><span className="text-ink">Import</span> it back. You see what changed before anything is saved.</li>
-          </ol>
-          <div className="mt-4 grid gap-2 sm:grid-cols-2">
-            <Button variant="primary" icon={<Download size={16} />} onClick={() => { downloadState(api.state); toast('Exported killswitch.json'); }}>Export for Claude</Button>
-            <Button variant="secondary" icon={<Upload size={16} />} onClick={() => file.current?.click()}>Import from Claude</Button>
-            <input ref={file} type="file" accept="application/json,.json" className="sr-only" aria-label="Import killswitch.json from Claude" onChange={(e) => onPick(e.target.files?.[0])} />
-          </div>
-        </Card>
 
-        <Card className="p-5 sm:p-6">
-          <CardHead title="3. Ask Claude" icon={<MessageSquare size={16} />} sub="Three things to try" />
-          <ul className="mt-4 flex flex-col gap-2">
-            {EXAMPLES.map((e) => (
-              <li key={e} className="well flex items-center gap-3 py-2 pr-2 pl-4">
-                <p className="flex-1 text-[14px] leading-5">“{e}”</p>
-                <CopyButton text={e} label="Copy request" />
-              </li>
-            ))}
-          </ul>
-        </Card>
-      </div>
-
+      <Card className="p-5 sm:p-6">
+        <CardHead title="3. Ask Claude, then bring the changes back" icon={<MessageSquare size={16} />} sub="Claude reads and writes your file. Import it to see the changes here." />
+        <ul className="mt-4 grid gap-2 lg:grid-cols-3">
+          {EXAMPLES.map((e) => (
+            <li key={e} className="well flex items-center gap-3 py-2 pr-2 pl-4">
+              <p className="flex-1 text-[14px] leading-5">“{e}”</p>
+              <CopyButton text={e} label="Copy request" />
+            </li>
+          ))}
+        </ul>
+        <Button variant="secondary" className="mt-4 w-full sm:w-auto" icon={<Upload size={16} />} onClick={() => file.current?.click()}>Import from Claude</Button>
+        <input ref={file} type="file" accept="application/json,.json" className="sr-only" aria-label="Import killswitch.json from Claude" onChange={(e) => onPick(e.target.files?.[0])} />
+        <p className="hint mt-2">You see exactly what changed before anything is saved.</p>
+      </Card>
 
       <Modal
         open={!!diff}
